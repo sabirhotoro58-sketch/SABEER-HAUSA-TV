@@ -21,3 +21,4 @@ SABEER HAUSA TV manhaja ce ta kallon fina-finai da shirye-shiryen Hausa.
 Wannan aikin yana matakin haɓakawa ne. Har yanzu ana bukatar deployment, gwaji, video hosting, biyan Premium da shirya APK.
 
 A wallafa fina-finan da aka samu izinin rarrabawa kawai.
+Cloudflare deployment setup.
