@@ -1,0 +1,15 @@
+name = "sabeer-hausa-tv"
+main = "src/worker.js"
+compatibility_date = "2026-12-29"
+
+[assets]
+directory = "../public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sabeer-hausa-tv"
+database_id = "PASTE_YOUR_DATABASE_ID_HERE"
+
+[vars]
+ENVIRONMENT = "production"
