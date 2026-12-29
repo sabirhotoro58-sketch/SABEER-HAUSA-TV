@@ -27,7 +27,9 @@ function render(){
  });
 }
 function play(m){
- $("#player").hidden=false;$("#playingTitle").textContent=m.title;$("#playerMessage").textContent=m.description||"";
+ $("#player").hidden=false;
+$("#player").style.display="grid";
+$("#playingTitle").textContent=m.title;$("#playerMessage").textContent=m.description||"";
  const v=$("#video");v.pause();v.removeAttribute("src");v.load();
  if(m.video){v.src=m.video;v.load()}else $("#playerMessage").textContent+=" Ba a saka adireshin bidiyo ba tukuna.";
 }
