@@ -1,16 +1,30 @@
-const CACHE_NAME = "sabeer-hausa-tv-v1";
+
+const CACHE_NAME = "sabeer-hausa-tv-v2";
 
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache =>
-      cache.addAll(["./", "./index.html", "./style.css", "./app.js"])
+      cache.addAll([
+        "./",
+        "./index.html",
+        "./Style.css",
+        "./App.js",
+        "./Manifest.webmanifest"
+      ])
     )
   );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys.filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener("fetch", event => {
