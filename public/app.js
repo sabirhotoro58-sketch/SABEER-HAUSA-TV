@@ -1,8 +1,8 @@
 const KEY="sabeer-hausa-tv-catalog-v2", FAV="sabeer-hausa-tv-favs-v1";
 const starter=[
- {id:1,title:"Misalin Fim na Hausa",kind:"Hausa",image:"",video:"",description:"Misalin bayanin fim."},
- {id:2,title:"Misalin Indian Hausa",kind:"Indian Hausa",image:"",video:"",description:"Misalin bayanin fim."},
- {id:3,title:"Misalin Series",kind:"Series",image:"",video:"",description:"Misalin bayanin shiri."}
+ {id:1,title:"Hausa films",kind:"Hausa",image:"",video:"",description:"Misalin bayanin fim."},
+ {id:2,title:"Indian Hausa",kind:"Indian Hausa",image:"",video:"",description:"Misalin bayanin fim."},
+ {id:3,title:"Hausa Series",kind:"Series",image:"",video:"",description:"Misalin bayanin shiri."}
 ];
 let movies=JSON.parse(localStorage.getItem(KEY)||"null")||JSON.parse(localStorage.getItem("sabeer-hausa-tv-catalog-v1")||"null")||starter;
 let favorites=JSON.parse(localStorage.getItem(FAV)||"[]"),kind="Duka",showFav=false;
