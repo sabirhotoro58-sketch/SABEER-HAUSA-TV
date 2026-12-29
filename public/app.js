@@ -1,4 +1,3 @@
-
 const KEY="sabeer-hausa-tv-catalog-v2", FAV="sabeer-hausa-tv-favs-v1";
 const starter=[
  {id:1,title:"Misalin Fim na Hausa",kind:"Hausa",image:"",video:"",description:"Misalin bayanin fim."},
@@ -35,7 +34,7 @@ function play(m){
 $("#closePlayer").addEventListener("click",()=>{
   const v=$("#video");
   if(v){v.pause();v.removeAttribute("src");v.load();}
-  $("#player").hidden=true;
+  $("#player").style.display="none";
 });
 $("#search").addEventListener("input",render);
 document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{kind=b.dataset.kind;showFav=false;$("#favToggle").classList.remove("active");document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x===b));render()});
