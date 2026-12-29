@@ -7,9 +7,9 @@ self.addEventListener("install", event => {
       cache.addAll([
         "./",
         "./index.html",
-        "./Style.css",
-        "./App.js",
-        "./Manifest.webmanifest"
+        "./style.css",
+        "./app.js",
+        "./manifest.webmanifest"
       ])
     )
   );
