@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "sabeer-hausa-tv-v2";
+const CACHE_NAME = "sabeer-hausa-tv-v3";
 
 self.addEventListener("install", event => {
   event.waitUntil(
