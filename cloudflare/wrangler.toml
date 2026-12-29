@@ -9,7 +9,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "sabeer-hausa-tv"
-database_id = "PASTE_YOUR_DATABASE_ID_HERE"
+database_id = "c0c0302f-72c7-461e-9e8d-26e59464ebfc"
 
 [vars]
 ENVIRONMENT = "production"
