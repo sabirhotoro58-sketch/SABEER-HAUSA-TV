@@ -193,3 +193,9 @@ $("#loadRemoteMovies")?.addEventListener("click",loadRemoteAdminMovies);
 $("#loadUsers")?.addEventListener("click",()=>{loadAdminSummary();loadRemoteAdminMovies()});
 const previousSetSession=setSession;
 setSession=function(token,user){previousSetSession(token,user);if(user.role==="admin"){loadAdminSummary();loadRemoteAdminMovies()}};
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./Sw.js")
+      .catch(error => console.error("Service Worker:", error));
+  });
+}
