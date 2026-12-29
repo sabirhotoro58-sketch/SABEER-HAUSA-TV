@@ -32,7 +32,11 @@ function play(m){
  const v=$("#video");v.pause();v.removeAttribute("src");v.load();
  if(m.video){v.src=m.video;v.load()}else $("#playerMessage").textContent+=" Ba a saka adireshin bidiyo ba tukuna.";
 }
-$("#closePlayer").onclick=()=>{const v=$("#video");v.pause();$("#player").hidden=true};
+$("#closePlayer").addEventListener("click",()=>{
+  const v=$("#video");
+  if(v){v.pause();v.removeAttribute("src");v.load();}
+  $("#player").hidden=true;
+});
 $("#search").addEventListener("input",render);
 document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{kind=b.dataset.kind;showFav=false;$("#favToggle").classList.remove("active");document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x===b));render()});
 $("#favToggle").onclick=()=>{showFav=!showFav;$("#favToggle").classList.toggle("active",showFav);render()};
