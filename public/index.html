@@ -9,6 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 <title>SABEER HAUSA TV</title>
+
 <style>
 :root{--gold:#d4af37;--black:#090909}
 body{background:var(--black);color:#fff;padding-bottom:75px}
@@ -26,14 +27,18 @@ body{background:var(--black);color:#fff;padding-bottom:75px}
 #account{display:none}
 #account.account-open{display:block}
 main.account-mode>section:not(#account){display:none!important}
-#remoteAdmin[hidden]{display:none!important}
+#remoteAdmin[hidden],#adminSetup[hidden]{display:none!important}
 #remoteAdmin{padding:15px;border:1px solid var(--gold);border-radius:12px;margin-top:20px}
-#remoteAdmin h3{color:var(--gold);margin-top:22px}
+#remoteAdmin h3,#adminSetup h3{color:var(--gold);margin-top:22px}
 #remoteUsers,#remoteMovieList{margin:12px 0}
 .admin-item{padding:12px;border:1px solid #555;border-radius:9px;margin:8px 0;overflow-wrap:anywhere}
 .checkline{display:flex;gap:8px;align-items:center}
+#adminSetup{border:1px solid var(--gold);padding:15px;border-radius:12px;margin-bottom:20px}
+#adminSetup input{margin:7px 0}
+#adminSetupMessage{overflow-wrap:anywhere}
 </style>
 </head>
+
 <body>
 
 <header class="top">
@@ -45,6 +50,7 @@ main.account-mode>section:not(#account){display:none!important}
 </header>
 
 <main>
+
 <section class="hero" id="home">
 <div class="hero-copy">
 <span class="eyebrow">WELCOME</span>
@@ -91,31 +97,62 @@ main.account-mode>section:not(#account){display:none!important}
 </section>
 
 <section class="account-panel" id="account">
+
 <div class="section-head">
 <h2>My Account</h2>
 <span id="apiStatus" class="note">Server status</span>
 </div>
 
+<!-- ONE-TIME ADMIN SETUP -->
+<div id="adminSetup">
+<h3>One-Time Admin Setup</h3>
+<p>Create the first administrator account. This setup works only once.</p>
+
+<form id="adminSetupForm">
+<input id="adminEmail" type="email" placeholder="Admin Email" required>
+
+<input id="adminPassword" type="password"
+minlength="12" autocomplete="new-password"
+placeholder="Admin Password (at least 12 characters)" required>
+
+<input id="bootstrapSecret" type="password"
+autocomplete="off"
+placeholder="Bootstrap Secret" required>
+
+<button class="primary" type="submit">Create Admin Account</button>
+</form>
+
+<p id="adminSetupMessage" class="note" aria-live="polite"></p>
+</div>
+
 <div id="authForms" class="auth-grid">
+
 <form id="registerForm">
 <h3>Create a New Account</h3>
 <input id="regEmail" type="email" placeholder="Email Address" required>
+
 <div class="password-box">
-<input id="regPassword" type="password" minlength="6" maxlength="8" placeholder="Password (6 to 8 characters)" required>
+<input id="regPassword" type="password" minlength="6" maxlength="8"
+placeholder="Password (6 to 8 characters)" required>
 <button type="button" onclick="togglePassword('regPassword',this)">👁️</button>
 </div>
+
 <button class="primary" type="submit">Register</button>
 </form>
 
 <form id="loginForm">
 <h3>Log In</h3>
 <input id="loginEmail" type="email" placeholder="Email Address" required>
+
 <div class="password-box">
-<input id="loginPassword" type="password" placeholder="Password" required>
+<input id="loginPassword" type="password" autocomplete="current-password"
+placeholder="Password" required>
 <button type="button" onclick="togglePassword('loginPassword',this)">👁️</button>
 </div>
+
 <button class="primary" type="submit">Log In</button>
 </form>
+
 </div>
 
 <div id="signedIn" hidden>
@@ -142,6 +179,7 @@ main.account-mode>section:not(#account){display:none!important}
 
 <h3>Add Movie</h3>
 <form id="remoteMovieForm" class="remote-movie-form">
+
 <input id="remoteTitle" placeholder="Movie Title" required>
 
 <select id="remoteCategory">
@@ -162,25 +200,32 @@ This is a Premium Movie
 <button class="primary" type="submit">Save Movie Online</button>
 </form>
 </div>
+
 </section>
 
 <section class="admin" hidden>
 <details>
 <summary>Manage Movies (This Device Only)</summary>
+
 <form id="addForm">
 <input id="movieTitle" placeholder="Movie Title" required>
+
 <select id="movieKind">
 <option>Hausa</option>
 <option>Indian Hausa</option>
 <option>Series</option>
 </select>
+
 <input id="movieImage" placeholder="Movie Poster URL">
 <input id="movieVideo" placeholder="Video URL">
 <input id="movieDesc" placeholder="Movie Description">
+
 <button class="primary" type="submit">Add Movie</button>
 </form>
+
 <h3>Added Movies</h3>
 <div id="adminList"></div>
+
 <div class="backup">
 <button id="exportBtn" class="outline">Download Backup</button>
 <label class="outline filelabel">Restore Backup
@@ -192,8 +237,11 @@ This is a Premium Movie
 
 <section id="downloads">
 <div class="section-head"><h2>Downloads</h2></div>
-<div class="download-note"><p>Movie downloads are not yet fully available.</p></div>
+<div class="download-note">
+<p>Movie downloads are not yet fully available.</p>
+</div>
 </section>
+
 </main>
 
 <nav class="bottom-nav">
