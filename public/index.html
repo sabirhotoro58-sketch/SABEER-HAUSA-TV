@@ -225,7 +225,6 @@ main section:not(.page-hidden){
  margin-top:15px;
 }
 
-/* HIDE MOVIE RESULTS WHEN SEARCH IS EMPTY */
 body.search-page-empty #movieSection,
 body.search-page-empty #onlineSection{
  display:none!important;
@@ -234,6 +233,59 @@ body.search-page-empty #onlineSection{
 .search-results-title{
  color:var(--gold);
  margin-top:25px;
+}
+
+/* FILMS SECTION */
+.films-section{
+ padding:15px;
+ margin:15px 0;
+}
+
+.films-section h2{
+ color:var(--gold);
+ margin-bottom:12px;
+}
+
+.films-scroll{
+ display:flex;
+ gap:12px;
+ overflow-x:auto;
+ overflow-y:hidden;
+ padding:5px 2px 15px;
+ scroll-snap-type:x mandatory;
+ scrollbar-width:thin;
+ -webkit-overflow-scrolling:touch;
+}
+
+.film-card{
+ flex:0 0 135px;
+ height:175px;
+ position:relative;
+ overflow:hidden;
+ border:1px solid var(--gold);
+ border-radius:12px;
+ scroll-snap-align:start;
+ background:#171717;
+}
+
+.film-card img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+
+.film-name{
+ position:absolute;
+ bottom:0;
+ left:0;
+ right:0;
+ padding:20px 5px 9px;
+ text-align:center;
+ background:linear-gradient(transparent,#000);
+ color:#fff;
+ font-weight:bold;
+ font-size:13px;
 }
 </style>
 </head>
@@ -255,12 +307,74 @@ body.search-page-empty #onlineSection{
 
 <!-- HOME PAGE -->
 <section class="hero" id="home">
+
 <div class="hero-copy">
 <span class="eyebrow">WELCOME</span>
 <h1>WELCOME TO SABEER HAUSA TV.</h1>
 <p>Hausa movies, Indian movies and entertainment in one place.</p>
 <a href="#searchPage" class="primary" id="watchMoviesLink">Watch Movies</a>
 </div>
+
+<!-- FILMS SECTION -->
+<div class="films-section">
+
+<h2>FILMS 🎥</h2>
+
+<div class="films-scroll">
+
+<div class="film-card">
+<img src="images/pastor-1.jpg" alt="Film 1">
+<div class="film-name">Saka suna</div>
+</div>
+
+<div class="film-card">
+<img src="images/pastor-2.jpg" alt="Film 2">
+<div class="film-name">Saka suna</div>
+</div>
+
+<div class="film-card">
+<img src="images/pastor-3.jpg" alt="Film 3">
+<div class="film-name">Saka suna</div>
+</div>
+
+<div class="film-card">
+<img src="images/pastor-4.jpg" alt="Film 4">
+<div class="film-name">Saka suna</div>
+</div>
+
+<div class="film-card">
+<img src="images/pastor-5.jpg" alt="Film 5">
+<div class="film-name">Saka suna</div>
+</div>
+
+<div class="film-card">
+<img src="images/pastor-6.jpg" alt="Film 6">
+<div class="film-name">Saka suna</div>
+</div>
+
+<div class="film-card">
+<img src="images/pastor-7.jpg" alt="Film 7">
+<div class="film-name">Saka suna</div>
+</div>
+
+<div class="film-card">
+<img src="images/pastor-8.jpg" alt="Film 8">
+<div class="film-name">Saka suna</div>
+</div>
+
+<div class="film-card">
+<img src="images/pastor-9.jpg" alt="Film 9">
+<div class="film-name">Saka suna</div>
+</div>
+
+<div class="film-card">
+<img src="images/pastor-10.jpg" alt="Film 10">
+<div class="film-name">Saka suna</div>
+</div>
+
+</div>
+</div>
+
 </section>
 
 <!-- SEARCH PAGE -->
