@@ -1,4 +1,3 @@
-
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET,POST,DELETE,OPTIONS",
@@ -137,8 +136,12 @@ async function route(req, env) {
         token: await sign({ id: user.id, role: user.role, exp: Math.floor(Date.now() / 1000) + 604800 }, env.JWT_SECRET),
         user
       }, 201);
-    } catch {
-      return json({ error: "An riga an yi rajista da wannan email." }, 409);
+    } catch (error) {
+      const message = String(error?.message || error);
+      if (/UNIQUE constraint failed:\s*users\.email/i.test(message)) {
+        return json({ error: "An riga an yi rajista da wannan email." }, 409);
+      }
+      return json({ error: "An samu matsala wajen rajista. A sake gwadawa." }, 500);
     }
   }
 
