@@ -16,21 +16,54 @@ body{background:var(--black);color:#fff;padding-bottom:75px}
 .top{background:#090909;border-bottom:1px solid var(--gold)}
 .logo,.primary{background:var(--gold);color:#090909}
 .outline{border-color:var(--gold);color:var(--gold)}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:65px;background:#090909;border-top:1px solid var(--gold);display:flex;justify-content:space-around;align-items:center;z-index:20}
-.bottom-nav a{color:#aaa;text-decoration:none;text-align:center;font-size:12px;flex:1;padding:10px 2px}
+
+.bottom-nav{
+position:fixed;bottom:0;left:0;right:0;height:65px;
+background:#090909;border-top:1px solid var(--gold);
+display:flex;justify-content:space-around;align-items:center;z-index:20
+}
+.bottom-nav a{
+color:#aaa;text-decoration:none;text-align:center;
+font-size:12px;flex:1;padding:10px 2px
+}
 .bottom-nav a span{display:block;font-size:20px;margin-bottom:3px}
 .bottom-nav a.active{color:var(--gold)}
+
 .password-box{display:flex;gap:6px;align-items:center}
 .password-box input{flex:1;min-width:0}
-.password-box button{background:#171717;color:var(--gold);border:1px solid var(--gold);padding:10px;border-radius:8px}
+.password-box button{
+background:#171717;color:var(--gold);
+border:1px solid var(--gold);padding:10px;border-radius:8px
+}
+
 .download-note{padding:20px;background:#151515;border:1px solid var(--gold);border-radius:12px}
 .download-card{padding:14px;background:#151515;border:1px solid #555;border-radius:10px;margin:10px 0}
 .download-card h3{margin:0 0 8px;color:var(--gold)}
 .download-card a{display:inline-block;margin-top:8px}
 #downloadsList{min-height:100px}
-#account{display:none}
-#account.account-open{display:block}
-main.account-mode>section:not(#account){display:none!important}
+
+#account,#downloads{display:none}
+#account.account-open,#downloads.downloads-open{display:block}
+
+main.account-mode>section:not(#account),
+main.downloads-mode>section:not(#downloads),
+main.search-mode>section:not(#library),
+main.home-mode>section:not(#home):not(.toolbar):not(#catalog):not(.online-movies):not(.premium){
+display:none!important
+}
+
+main.search-mode>section:not(#library){display:none!important}
+main.search-mode>#library{display:block!important}
+
+main.home-mode>#home,
+main.home-mode>#library,
+main.home-mode>section:not(#account):not(#downloads):not(.admin){
+display:block
+}
+
+main.account-mode>#account,
+main.downloads-mode>#downloads{display:block!important}
+
 #remoteAdmin[hidden],#adminSetup[hidden]{display:none!important}
 #remoteAdmin{padding:15px;border:1px solid var(--gold);border-radius:12px;margin-top:20px}
 #remoteAdmin h3,#adminSetup h3{color:var(--gold);margin-top:22px}
@@ -43,6 +76,8 @@ main.account-mode>section:not(#account){display:none!important}
 .customer-center{padding:16px;margin:15px 0;border:1px solid var(--gold);border-radius:12px}
 .customer-center h3{margin-top:0}
 .customer-center a{display:block;text-align:center;text-decoration:none;margin:10px 0;padding:12px;border-radius:8px}
+
+main section.page-hidden{display:none!important}
 </style>
 </head>
 
@@ -56,14 +91,14 @@ main.account-mode>section:not(#account){display:none!important}
 <button id="installBtn" class="outline" hidden>Install App</button>
 </header>
 
-<main>
+<main id="mainContent">
 
 <section class="hero" id="home">
 <div class="hero-copy">
 <span class="eyebrow">WELCOME</span>
 <h1>WELCOME TO SABEER HAUSA TV.</h1>
 <p>Hausa movies, Indian movies and entertainment in one place.</p>
-<a href="#library" class="primary">Watch Movies</a>
+<a href="#library" class="primary" id="watchMoviesLink">Watch Movies</a>
 </div>
 </section>
 
@@ -78,12 +113,12 @@ main.account-mode>section:not(#account){display:none!important}
 </div>
 </section>
 
-<section>
+<section id="movieSection">
 <div class="section-head"><h2>Movies</h2><span id="count"></span></div>
 <div id="catalog" class="catalog"></div>
 </section>
 
-<section class="online-movies">
+<section class="online-movies" id="onlineSection">
 <div class="section-head">
 <h2>Online Movies</h2>
 <button id="refreshOnline" class="outline">Refresh List</button>
@@ -94,7 +129,7 @@ main.account-mode>section:not(#account){display:none!important}
 </div>
 </section>
 
-<section class="premium">
+<section class="premium" id="premiumSection">
 <div>
 <span class="eyebrow">SPECIAL OFFER</span>
 <h2>Premium</h2>
@@ -216,13 +251,11 @@ This is a Premium Movie
 </details>
 </section>
 
-<!-- DOWNLOADS PAGE -->
 <section id="downloads">
 <div class="section-head">
 <h2>My Downloads</h2>
 <button id="refreshDownloads" class="outline" type="button">Refresh</button>
 </div>
-
 <div id="downloadsList" class="catalog">
 <div class="download-note">
 <h3>No downloads yet</h3>
@@ -263,40 +296,53 @@ function togglePassword(id,button){
  }
 }
 
+/* PAGE NAVIGATION */
 (function(){
- const account=document.getElementById("account");
- const main=document.querySelector("main");
+ const main=document.getElementById("mainContent");
  const links=document.querySelectorAll(".bottom-nav a");
 
+ const pages={
+  home:["home","library","movieSection","onlineSection","premiumSection"],
+  library:["library"],
+  downloads:["downloads"],
+  account:["account"]
+ };
+
  function showPage(page){
-  if(page==="account"){
-   main.classList.add("account-mode");
-   account.classList.add("account-open");
-  }else{
-   main.classList.remove("account-mode");
-   account.classList.remove("account-open");
-   const target=page==="library"
-    ?document.getElementById("library")
-    :document.getElementById(page);
-   if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
-  }
+  if(!pages[page])page="home";
+
+  main.classList.remove(
+   "home-mode","search-mode","downloads-mode","account-mode"
+  );
+  main.classList.add(page+"-mode");
+
+  main.querySelectorAll(":scope > section").forEach(section=>{
+   section.classList.toggle(
+    "page-hidden",
+    !pages[page].includes(section.id)
+   );
+  });
 
   links.forEach(link=>{
    link.classList.toggle("active",link.dataset.page===page);
   });
 
-  if(page==="account")window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0,behavior:"smooth"});
  }
 
  links.forEach(link=>{
-  link.addEventListener("click",function(event){
+  link.addEventListener("click",event=>{
    event.preventDefault();
-   showPage(this.dataset.page);
+   showPage(link.dataset.page);
   });
  });
 
- main.classList.remove("account-mode");
- account.classList.remove("account-open");
+ document.getElementById("watchMoviesLink")?.addEventListener("click",event=>{
+  event.preventDefault();
+  showPage("library");
+ });
+
+ showPage("home");
 })();
 </script>
 
