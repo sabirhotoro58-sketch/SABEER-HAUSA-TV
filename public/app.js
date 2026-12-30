@@ -1,3 +1,4 @@
+
 function makeOnlineCard(movie){
  const card=document.createElement("article");
  card.className="movie";
@@ -18,14 +19,21 @@ function makeOnlineCard(movie){
  title.textContent=movie.title;
 
  const tag=document.createElement("small");
- tag.textContent=movie.category;
+ tag.textContent=movie.category || "Movie";
 
  const access=document.createElement("small");
- access.textContent=movie.premium_only?"★ PREMIUM":"✓ FREE";
+
+ const isPremium =
+  movie.premium_only === true ||
+  movie.premium_only === 1 ||
+  movie.premium_only === "1" ||
+  movie.premium_only === "true";
+
+ access.textContent=isPremium ? "★ PREMIUM" : "✓ FREE";
  access.style.display="block";
  access.style.marginTop="6px";
  access.style.fontWeight="bold";
- access.style.color=movie.premium_only?"#d4af37":"#39c878";
+ access.style.color=isPremium ? "#d4af37" : "#39c878";
 
  info.append(title,tag,access);
  card.append(poster,info);
@@ -41,7 +49,7 @@ function makeOnlineCard(movie){
    });
 
   }catch(err){
-   if(movie.premium_only){
+   if(isPremium){
     alert("PREMIUM MOVIE\n\nThis movie is for Premium members only. Please subscribe or contact the administrator to activate your Premium access.");
    }else{
     alert(err.message);
