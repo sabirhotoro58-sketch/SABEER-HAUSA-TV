@@ -25,6 +25,10 @@ body{background:var(--black);color:#fff;padding-bottom:75px}
 .password-box input{flex:1;min-width:0}
 .password-box button{background:#171717;color:var(--gold);border:1px solid var(--gold);padding:10px 13px;border-radius:8px;font-size:20px;min-width:48px;cursor:pointer}
 .download-note{padding:20px;background:#151515;border:1px solid #b8962e;border-radius:12px}
+
+/* Account yana buya har sai an danna ME */
+#account{display:none}
+#account.account-open{display:block}
 </style>
 </head>
 
@@ -91,6 +95,7 @@ body{background:var(--black);color:#fff;padding-bottom:75px}
 <strong>₦500<small>/ wata</small></strong>
 </section>
 
+<!-- ACCOUNT: ana nuna shi ne idan an danna ME -->
 <section class="account-panel" id="account">
 <div class="section-head">
 <h2>Asusu na</h2>
@@ -110,7 +115,7 @@ body{background:var(--black);color:#fff;padding-bottom:75px}
 <button type="button" aria-label="Nuna kalmar sirri" onclick="togglePassword('regPassword',this)">👁️</button>
 </div>
 
-<button class="primary">Yi rajista</button>
+<button class="primary" type="submit">Yi rajista</button>
 </form>
 
 <form id="loginForm">
@@ -122,7 +127,7 @@ body{background:var(--black);color:#fff;padding-bottom:75px}
 <button type="button" aria-label="Nuna kalmar sirri" onclick="togglePassword('loginPassword',this)">👁️</button>
 </div>
 
-<button class="primary">Shiga</button>
+<button class="primary" type="submit">Shiga</button>
 </form>
 
 </div>
@@ -206,10 +211,10 @@ Dawo da ajiyar bayanai
 </main>
 
 <nav class="bottom-nav">
-<a href="#home" class="active"><span>⌂</span>Home</a>
-<a href="#library"><span>⌕</span>Search</a>
-<a href="#downloads"><span>↓</span>Download</a>
-<a href="#account"><span>♙</span>Me</a>
+<a href="#home" class="active" data-page="home"><span>⌂</span>Home</a>
+<a href="#library" data-page="library"><span>⌕</span>Search</a>
+<a href="#downloads" data-page="downloads"><span>↓</span>Download</a>
+<a href="#account" data-page="account"><span>♙</span>Me</a>
 </nav>
 
 <div id="player" class="player" hidden>
@@ -226,7 +231,6 @@ Dawo da ajiyar bayanai
 <script>
 function togglePassword(id,button){
 const field=document.getElementById(id);
-
 if(field.type==="password"){
 field.type="text";
 button.textContent="🙈";
@@ -237,6 +241,36 @@ button.textContent="👁️";
 button.setAttribute("aria-label","Nuna kalmar sirri");
 }
 }
+
+/* Menu na kasa */
+(function(){
+const account=document.getElementById("account");
+const links=document.querySelectorAll(".bottom-nav a");
+
+function showPage(page){
+if(page==="account"){
+account.classList.add("account-open");
+account.scrollIntoView({behavior:"smooth",block:"start"});
+}else{
+account.classList.remove("account-open");
+const target=document.getElementById(page);
+if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+links.forEach(link=>{
+link.classList.toggle("active",link.dataset.page===page);
+});
+}
+
+links.forEach(link=>{
+link.addEventListener("click",function(event){
+event.preventDefault();
+showPage(this.dataset.page);
+});
+});
+
+account.classList.remove("account-open");
+})();
 </script>
 
 <script src="app.js"></script>
