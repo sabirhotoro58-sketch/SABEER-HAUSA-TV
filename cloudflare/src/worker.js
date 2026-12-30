@@ -168,20 +168,41 @@ async function route(req, env) {
 
   /* FIRST ADMIN SETUP */
   if (path === "/api/admin/bootstrap" && method === "POST") {
-    const body = await req.json();
+    let body;
 
-    if (!env.BOOTSTRAP_SECRET ||
-        body.secret !== env.BOOTSTRAP_SECRET) {
-      return json({ error: "Access denied." }, 403);
+    try {
+      body = await req.json();
+    } catch {
+      return json({
+        error: "Invalid request data."
+      }, 400);
+    }
+
+    if (!env.BOOTSTRAP_SECRET) {
+      return json({
+        error: "Bootstrap secret is not configured in Cloudflare Production."
+      }, 503);
+    }
+
+    const suppliedSecret = String(
+      body.secret || body.bootstrapSecret || ""
+    );
+
+    if (suppliedSecret !== env.BOOTSTRAP_SECRET) {
+      return json({
+        error: "Bootstrap Secret does not match Cloudflare Production."
+      }, 403);
     }
 
     const email = String(body.email || "").trim().toLowerCase();
     const password = String(body.password || "");
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-        password.length < 12) {
+    if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      password.length < 12
+    ) {
       return json({
-        error: "Email or password does not meet the requirements."
+        error: "Enter a valid email and a password of at least 12 characters."
       }, 400);
     }
 
@@ -191,20 +212,27 @@ async function route(req, env) {
 
     if (existing) {
       return json({
-        error: "An admin account has already been created. Disable the bootstrap secret."
+        error: "An admin account already exists. Use Admin Login."
       }, 409);
     }
 
-    const hash = await passwordHash(password);
+    try {
+      const hash = await passwordHash(password);
 
-    const r = await env.DB.prepare(
-      "INSERT INTO users(email,password_hash,role) VALUES(?,?,'admin')"
-    ).bind(email, hash).run();
+      const result = await env.DB.prepare(
+        "INSERT INTO users(email,password_hash,role) VALUES(?,?,'admin')"
+      ).bind(email, hash).run();
 
-    return json({
-      created: true,
-      id: r.meta.last_row_id
-    }, 201);
+      return json({
+        created: true,
+        id: result.meta.last_row_id
+      }, 201);
+
+    } catch {
+      return json({
+        error: "Admin creation failed. Check the email and database."
+      }, 500);
+    }
   }
 
   /* REGISTER */
@@ -323,7 +351,7 @@ async function route(req, env) {
     }
   }
 
-  /* PUBLIC FILMS - EVERYONE CAN VIEW */
+  /* PUBLIC FILMS */
   if (path === "/api/films" && method === "GET") {
     const { results = [] } = await env.DB.prepare(
       "SELECT id,title,image_url,position FROM films ORDER BY position ASC,id ASC"
