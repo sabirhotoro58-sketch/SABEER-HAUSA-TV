@@ -19,6 +19,7 @@ let showFavorites = false;
 /* API CONNECTION */
 async function api(path, options = {}) {
   const token = localStorage.getItem(TOKEN_KEY);
+
   const headers = {
     "Content-Type": "application/json",
     ...(token ? { Authorization: "Bearer " + token } : {}),
@@ -271,6 +272,12 @@ function setupTheme() {
       padding:14px;
       margin-bottom:12px;
     }
+
+    /* SEARCH PAGE: HIDE RESULTS UNTIL SEARCH */
+    body.search-page-empty #movieSection,
+    body.search-page-empty #onlineSection {
+      display:none !important;
+    }
   `;
 
   let button = $("#themeToggle");
@@ -299,6 +306,53 @@ function setupTheme() {
   };
 
   applyTheme();
+}
+
+/* SEARCH PAGE VISIBILITY */
+function setupSearchPage() {
+  const searchPage = $("#searchPage");
+  const searchInput = $("#search");
+
+  if (!searchPage || !searchInput) return;
+
+  function updateSearchPage() {
+    const isSearchPage =
+      !searchPage.hidden &&
+      !searchPage.classList.contains("page-hidden");
+
+    const hasSearch = searchInput.value.trim().length > 0;
+
+    document.body.classList.toggle(
+      "search-page-active",
+      isSearchPage
+    );
+
+    document.body.classList.toggle(
+      "search-page-empty",
+      isSearchPage && !hasSearch
+    );
+  }
+
+  searchInput.addEventListener("input", updateSearchPage);
+
+  updateSearchPage();
+
+  const observer = new MutationObserver(updateSearchPage);
+
+  observer.observe(searchPage, {
+    attributes: true,
+    attributeFilter: ["class", "hidden"]
+  });
+
+  const main = $("#mainContent");
+
+  if (main) {
+    observer.observe(main, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class", "hidden"]
+    });
+  }
 }
 
 /* LOCAL STORAGE */
@@ -599,6 +653,7 @@ function makeLocalCard(movie) {
 
   watch.onclick = event => {
     event.stopPropagation();
+
     play({
       title: movie.title,
       description: movie.description,
@@ -636,7 +691,7 @@ function renderMovies() {
 
   catalog.innerHTML = "";
 
-  const search = ($("#search")?.value || "").toLowerCase();
+  const search = ($("#search")?.value || "").trim().toLowerCase();
 
   const filtered = localMovies.filter(movie => {
     const matchesSearch =
@@ -665,7 +720,7 @@ function renderOnlineMovies() {
 
   catalog.innerHTML = "";
 
-  const search = ($("#search")?.value || "").toLowerCase();
+  const search = ($("#search")?.value || "").trim().toLowerCase();
 
   const filtered = onlineMovies.filter(movie => {
     const matchesSearch =
@@ -682,7 +737,10 @@ function renderOnlineMovies() {
   if (!filtered.length) {
     const empty = document.createElement("p");
     empty.className = "note";
-    empty.textContent = "No movies found.";
+    empty.textContent = search
+      ? "No movies found. Try another movie name."
+      : "No movies available yet.";
+
     catalog.append(empty);
   }
 }
@@ -1178,7 +1236,10 @@ function setupInstall() {
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
     installPrompt = event;
-    if ($("#installBtn")) $("#installBtn").hidden = false;
+
+    if ($("#installBtn")) {
+      $("#installBtn").hidden = false;
+    }
   });
 
   $("#installBtn")?.addEventListener("click", async () => {
@@ -1199,6 +1260,7 @@ function startApp() {
   }
 
   setupTheme();
+  setupSearchPage();
 
   $("#adminSetupForm")?.addEventListener("submit", createAdmin);
   $("#registerForm")?.addEventListener("submit", registerUser);
