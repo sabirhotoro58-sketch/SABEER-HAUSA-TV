@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -10,7 +11,10 @@
 <title>SABEER HAUSA TV</title>
 
 <style>
-:root{--gold:#d4af37;--black:#090909}
+:root{
+ --gold:#d4af37;
+ --black:#090909;
+}
 
 body{
  background:var(--black);
@@ -114,6 +118,7 @@ body{
  min-height:100px;
 }
 
+/* PAGE NAVIGATION */
 main section.page-hidden{
  display:none!important;
 }
@@ -219,6 +224,17 @@ main section:not(.page-hidden){
  color:#aaa;
  margin-top:15px;
 }
+
+/* HIDE MOVIE RESULTS WHEN SEARCH IS EMPTY */
+body.search-page-empty #movieSection,
+body.search-page-empty #onlineSection{
+ display:none!important;
+}
+
+.search-results-title{
+ color:var(--gold);
+ margin-top:25px;
+}
 </style>
 </head>
 
@@ -237,23 +253,38 @@ main section:not(.page-hidden){
 
 <main id="mainContent">
 
+<!-- HOME PAGE -->
 <section class="hero" id="home">
 <div class="hero-copy">
 <span class="eyebrow">WELCOME</span>
 <h1>WELCOME TO SABEER HAUSA TV.</h1>
 <p>Hausa movies, Indian movies and entertainment in one place.</p>
-<a href="#library" class="primary" id="watchMoviesLink">Watch Movies</a>
+<a href="#searchPage" class="primary" id="watchMoviesLink">Watch Movies</a>
 </div>
 </section>
 
 <!-- SEARCH PAGE -->
 <section id="searchPage" class="search-page page-hidden">
+
 <h2>Search Movies</h2>
-<input id="search" type="search" placeholder="Search movies or series..." autocomplete="off">
-<p class="note">Type a movie name to search.</p>
+
+<input
+ id="search"
+ type="search"
+ placeholder="Search movies or series..."
+ autocomplete="off"
+ aria-label="Search movies or series"
+>
+
+<p class="note" id="searchHint">
+Type a movie name to search.
+</p>
+
 </section>
 
+<!-- FILTERS -->
 <section class="toolbar page-hidden" id="library">
+
 <div class="filters">
 <button class="active" data-kind="All">All</button>
 <button data-kind="Hausa">Hausa</button>
@@ -261,36 +292,51 @@ main section:not(.page-hidden){
 <button data-kind="Series">Series</button>
 <button id="favToggle">♥ Saved Movies</button>
 </div>
+
 </section>
 
+<!-- LOCAL MOVIE RESULTS -->
 <section id="movieSection" class="page-hidden">
+
 <div class="section-head">
 <h2>Movies</h2>
 <span id="count"></span>
 </div>
+
 <div id="catalog" class="catalog"></div>
+
 </section>
 
+<!-- ONLINE MOVIE RESULTS -->
 <section class="online-movies page-hidden" id="onlineSection">
+
 <div class="section-head">
 <h2>Online Movies</h2>
 <button id="refreshOnline" class="outline">Refresh List</button>
 </div>
+
 <p class="note">Online movies</p>
+
 <div id="onlineCatalog" class="catalog">
 <p class="note">Waiting for server connection...</p>
 </div>
+
 </section>
 
+<!-- PREMIUM -->
 <section class="premium page-hidden" id="premiumSection">
+
 <div>
 <span class="eyebrow">SPECIAL OFFER</span>
 <h2>Premium</h2>
 <p>Premium subscription costs ₦500 per month. Payments are not yet enabled.</p>
 </div>
+
 <strong>₦500<small>/ month</small></strong>
+
 </section>
 
+<!-- ACCOUNT PAGE -->
 <section class="account-panel page-hidden" id="account">
 
 <div class="section-head">
@@ -301,42 +347,97 @@ main section:not(.page-hidden){
 <div id="customerCenter" class="customer-center">
 <h3>Customer Center</h3>
 <p>Need help? Contact our support team on WhatsApp.</p>
-<a class="primary" href="https://wa.me/2349131323453?text=Hello%20SABEER%20HAUSA%20TV%20Support" target="_blank" rel="noopener noreferrer">WhatsApp Support 1</a>
-<a class="primary" href="https://wa.me/2349044297603?text=Hello%20SABEER%20HAUSA%20TV%20Support" target="_blank" rel="noopener noreferrer">WhatsApp Support 2</a>
+
+<a class="primary"
+ href="https://wa.me/2349131323453?text=Hello%20SABEER%20HAUSA%20TV%20Support"
+ target="_blank"
+ rel="noopener noreferrer">
+WhatsApp Support 1
+</a>
+
+<a class="primary"
+ href="https://wa.me/2349044297603?text=Hello%20SABEER%20HAUSA%20TV%20Support"
+ target="_blank"
+ rel="noopener noreferrer">
+WhatsApp Support 2
+</a>
 </div>
 
+<!-- ADMIN SETUP -->
 <div id="adminSetup">
+
 <h3>One-Time Admin Setup</h3>
 <p>Create the first administrator account. This setup works only once.</p>
+
 <form id="adminSetupForm">
+
 <input id="adminEmail" type="email" placeholder="Admin Email" required>
-<input id="adminPassword" type="password" minlength="12" autocomplete="new-password" placeholder="Admin Password (at least 12 characters)" required>
-<input id="bootstrapSecret" type="password" autocomplete="off" placeholder="Bootstrap Secret" required>
+
+<input id="adminPassword"
+ type="password"
+ minlength="12"
+ autocomplete="new-password"
+ placeholder="Admin Password (at least 12 characters)"
+ required>
+
+<input id="bootstrapSecret"
+ type="password"
+ autocomplete="off"
+ placeholder="Bootstrap Secret"
+ required>
+
 <button class="primary" type="submit">Create Admin Account</button>
+
 </form>
+
 <p id="adminSetupMessage" class="note" aria-live="polite"></p>
+
 </div>
 
+<!-- AUTH FORMS -->
 <div id="authForms" class="auth-grid">
 
 <form id="registerForm">
+
 <h3>Create a New Account</h3>
+
 <input id="regEmail" type="email" placeholder="Email Address" required>
+
 <div class="password-box">
-<input id="regPassword" type="password" minlength="6" maxlength="8" placeholder="Password (6 to 8 characters)" required>
+<input
+ id="regPassword"
+ type="password"
+ minlength="6"
+ maxlength="8"
+ placeholder="Password (6 to 8 characters)"
+ required
+>
 <button type="button" onclick="togglePassword('regPassword',this)">👁️</button>
 </div>
+
 <button class="primary" type="submit">Register</button>
+
 </form>
 
 <form id="loginForm">
+
 <h3>Log In</h3>
+
 <input id="loginEmail" type="email" placeholder="Email Address" required>
+
 <div class="password-box">
-<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" required>
+<input
+ id="loginPassword"
+ type="password"
+ autocomplete="current-password"
+ placeholder="Password"
+ required
+>
 <button type="button" onclick="togglePassword('loginPassword',this)">👁️</button>
 </div>
+
 <button class="primary" type="submit">Log In</button>
+
 </form>
 
 </div>
@@ -348,7 +449,9 @@ main section:not(.page-hidden){
 
 <p id="authMessage" class="note" aria-live="polite"></p>
 
+<!-- ADMIN DASHBOARD -->
 <div id="remoteAdmin" hidden>
+
 <h2>ADMIN DASHBOARD</h2>
 <p class="note">Administrator control panel</p>
 
@@ -364,95 +467,141 @@ main section:not(.page-hidden){
 <div id="remoteMovieList"></div>
 
 <h3>Add Movie</h3>
+
 <form id="remoteMovieForm" class="remote-movie-form">
+
 <input id="remoteTitle" placeholder="Movie Title" required>
+
 <select id="remoteCategory">
 <option>Hausa</option>
 <option>Indian Hausa</option>
 <option>Series</option>
 </select>
+
 <input id="remotePoster" placeholder="Movie Poster URL">
 <input id="remoteVideo" placeholder="Video URL" required>
 <input id="remoteDescription" placeholder="Movie Description">
+
 <label class="checkline">
 <input id="remotePremium" type="checkbox">
 This is a Premium Movie
 </label>
+
 <button class="primary" type="submit">Save Movie Online</button>
+
 </form>
+
 </div>
 
 </section>
 
+<!-- LOCAL ADMIN -->
 <section class="admin" hidden>
+
 <details>
+
 <summary>Manage Movies (This Device Only)</summary>
+
 <form id="addForm">
+
 <input id="movieTitle" placeholder="Movie Title" required>
+
 <select id="movieKind">
 <option>Hausa</option>
 <option>Indian Hausa</option>
 <option>Series</option>
 </select>
+
 <input id="movieImage" placeholder="Movie Poster URL">
 <input id="movieVideo" placeholder="Video URL">
 <input id="movieDesc" placeholder="Movie Description">
+
 <button class="primary" type="submit">Add Movie</button>
+
 </form>
+
 <h3>Added Movies</h3>
 <div id="adminList"></div>
+
 <div class="backup">
+
 <button id="exportBtn" class="outline">Download Backup</button>
-<label class="outline filelabel">Restore Backup
+
+<label class="outline filelabel">
+Restore Backup
 <input id="importFile" type="file" accept="application/json" hidden>
 </label>
+
 </div>
+
 </details>
+
 </section>
 
+<!-- DOWNLOADS PAGE -->
 <section id="downloads" class="page-hidden">
+
 <div class="section-head">
 <h2>My Downloads</h2>
 <button id="refreshDownloads" class="outline" type="button">Refresh</button>
 </div>
+
 <div id="downloadsList" class="catalog">
+
 <div class="download-note">
 <h3>No downloads yet</h3>
 <p>Your downloaded movies will appear here.</p>
 </div>
+
 </div>
+
 </section>
 
 </main>
 
+<!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
+
 <a href="#home" class="active" data-page="home">
 <span>⌂</span>Home
 </a>
+
 <a href="#searchPage" data-page="searchPage">
 <span>⌕</span>Search
 </a>
+
 <a href="#downloads" data-page="downloads">
 <span>↓</span>Download
 </a>
+
 <a href="#account" data-page="account">
 <span>♙</span>Me
 </a>
+
 </nav>
 
+<!-- VIDEO PLAYER -->
 <div id="player" class="player" hidden>
+
 <div class="player-inner">
+
 <button id="closePlayer" class="close">✕</button>
+
 <h2 id="playingTitle"></h2>
+
 <video id="video" controls playsinline></video>
+
 <p id="playerMessage" class="note"></p>
+
 </div>
+
 </div>
 
 <footer>© <span id="year"></span> SABEER HAUSA TV</footer>
 
 <script>
 function togglePassword(id,button){
+
  const field=document.getElementById(id);
 
  if(field.type==="password"){
@@ -462,6 +611,7 @@ function togglePassword(id,button){
   field.type="password";
   button.textContent="👁️";
  }
+
 }
 
 /* PAGE NAVIGATION */
@@ -477,19 +627,39 @@ function togglePassword(id,button){
    "onlineSection",
    "premiumSection"
   ],
+
   searchPage:[
    "searchPage",
-   "library",
    "movieSection",
    "onlineSection"
   ],
+
   downloads:[
    "downloads"
   ],
+
   account:[
    "account"
   ]
  };
+
+ function updateSearchVisibility(page){
+
+  const search=document.getElementById("search");
+
+  const hasText=search && search.value.trim().length>0;
+
+  document.body.classList.toggle(
+   "search-page-empty",
+   page==="searchPage" && !hasText
+  );
+
+  document.body.classList.toggle(
+   "search-page-active",
+   page==="searchPage"
+  );
+
+ }
 
  function showPage(page){
 
@@ -498,34 +668,62 @@ function togglePassword(id,button){
   }
 
   main.querySelectorAll(":scope > section").forEach(section=>{
+
    const shouldShow=pages[page].includes(section.id);
+
    section.classList.toggle("page-hidden",!shouldShow);
+
   });
 
   links.forEach(link=>{
    link.classList.toggle("active",link.dataset.page===page);
   });
 
+  updateSearchVisibility(page);
+
   window.scrollTo({top:0,behavior:"smooth"});
+
   history.replaceState(null,"","#"+page);
+
  }
 
  links.forEach(link=>{
+
   link.addEventListener("click",event=>{
+
    event.preventDefault();
+
    showPage(link.dataset.page);
+
   });
+
  });
 
  document.getElementById("watchMoviesLink")
  ?.addEventListener("click",event=>{
+
   event.preventDefault();
+
   showPage("searchPage");
+
+ });
+
+ const searchInput=document.getElementById("search");
+
+ searchInput?.addEventListener("input",()=>{
+
+  updateSearchVisibility("searchPage");
+
  });
 
  window.addEventListener("hashchange",()=>{
+
   const page=location.hash.replace("#","");
-  if(pages[page]) showPage(page);
+
+  if(pages[page]){
+   showPage(page);
+  }
+
  });
 
  showPage("home");
