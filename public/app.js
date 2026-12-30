@@ -42,144 +42,225 @@ function message(text) {
   if (el) el.textContent = text;
 }
 
-/* THEME: WHITE & BLUE / BLACK & GOLD */
+/* GREEN, YELLOW & WHITE THEME */
 function setupTheme() {
   const account = $("#account");
   if (!account) return;
 
-  const style = document.createElement("style");
+  let style = $("#sabeer-theme-style");
+
+  if (!style) {
+    style = document.createElement("style");
+    style.id = "sabeer-theme-style";
+    document.head.appendChild(style);
+  }
 
   style.textContent = `
+    /* LIGHT MODE: GREEN + YELLOW + WHITE */
+
     body:not(.dark-mode) {
-      background:#f4f7fc !important;
-      color:#172b4d !important;
+      background:#ffffff !important;
+      color:#17452b !important;
     }
 
     body:not(.dark-mode) .top,
     body:not(.dark-mode) .bottom-nav {
       background:#ffffff !important;
-      border-color:#1769d2 !important;
+      border-color:#159447 !important;
+    }
+
+    body:not(.dark-mode) .brand,
+    body:not(.dark-mode) .brand b,
+    body:not(.dark-mode) h1,
+    body:not(.dark-mode) h2,
+    body:not(.dark-mode) h3,
+    body:not(.dark-mode) p {
+      color:#17452b;
     }
 
     body:not(.dark-mode) .brand small,
     body:not(.dark-mode) .note,
     body:not(.dark-mode) footer {
-      color:#64748b !important;
+      color:#557260 !important;
     }
 
     body:not(.dark-mode) .logo,
     body:not(.dark-mode) .primary,
     body:not(.dark-mode) .filters button.active {
-      background:#1769d2 !important;
+      background:#159447 !important;
       color:#ffffff !important;
+      border-color:#159447 !important;
     }
 
     body:not(.dark-mode) .outline {
-      color:#1769d2 !important;
-      border-color:#1769d2 !important;
+      color:#159447 !important;
+      border-color:#159447 !important;
+      background:#ffffff !important;
     }
 
     body:not(.dark-mode) .bottom-nav a {
-      color:#64748b !important;
+      color:#557260 !important;
     }
 
     body:not(.dark-mode) .bottom-nav a.active {
-      color:#1769d2 !important;
+      color:#159447 !important;
     }
 
     body:not(.dark-mode) .movie,
     body:not(.dark-mode) .account-panel,
     body:not(.dark-mode) .auth-grid form,
     body:not(.dark-mode) .admin details,
-    body:not(.dark-mode) .player-inner {
+    body:not(.dark-mode) .player-inner,
+    body:not(.dark-mode) #remoteAdmin,
+    body:not(.dark-mode) #adminSetup,
+    body:not(.dark-mode) .admin-item {
       background:#ffffff !important;
-      color:#172b4d !important;
-      border-color:#d6e1f0 !important;
+      color:#17452b !important;
+      border-color:#d6a900 !important;
     }
 
     body:not(.dark-mode) input,
-    body:not(.dark-mode) select {
+    body:not(.dark-mode) select,
+    body:not(.dark-mode) textarea {
       background:#ffffff !important;
-      color:#172b4d !important;
-      border-color:#d6e1f0 !important;
+      color:#17452b !important;
+      border-color:#159447 !important;
     }
 
-    body:not(.dark-mode) .premium {
-      background:#eaf1fb !important;
-      color:#172b4d !important;
-      border-color:#d6e1f0 !important;
+    body:not(.dark-mode) .premium,
+    body:not(.dark-mode) .download-note {
+      background:#f3faef !important;
+      color:#17452b !important;
+      border-color:#d6a900 !important;
     }
+
+    body:not(.dark-mode) .eyebrow {
+      color:#d6a900 !important;
+    }
+
+    body:not(.dark-mode) .movie-info b {
+      color:#17452b !important;
+    }
+
+    body:not(.dark-mode) #themeToggle {
+      background:#159447 !important;
+      color:#ffffff !important;
+      border:2px solid #d6a900 !important;
+    }
+
+    /* DARK MODE: DARK GREEN + YELLOW */
 
     body.dark-mode {
-      background:#0b1220 !important;
-      color:#f4f7fb !important;
+      background:#102b1c !important;
+      color:#ffffff !important;
     }
 
     body.dark-mode .top,
     body.dark-mode .bottom-nav {
-      background:#090909 !important;
-      border-color:#d4af37 !important;
+      background:#102b1c !important;
+      border-color:#e6bd32 !important;
+    }
+
+    body.dark-mode .brand,
+    body.dark-mode .brand b,
+    body.dark-mode h1,
+    body.dark-mode h2,
+    body.dark-mode h3,
+    body.dark-mode p {
+      color:#ffffff;
+    }
+
+    body.dark-mode .brand small,
+    body.dark-mode .note,
+    body.dark-mode footer {
+      color:#c5d8c9 !important;
     }
 
     body.dark-mode .logo,
     body.dark-mode .primary,
     body.dark-mode .filters button.active {
-      background:#d4af37 !important;
-      color:#090909 !important;
+      background:#e6bd32 !important;
+      color:#102b1c !important;
+      border-color:#e6bd32 !important;
     }
 
     body.dark-mode .outline {
-      color:#d4af37 !important;
-      border-color:#d4af37 !important;
+      color:#e6bd32 !important;
+      border-color:#e6bd32 !important;
+      background:#102b1c !important;
+    }
+
+    body.dark-mode .bottom-nav a {
+      color:#c5d8c9 !important;
     }
 
     body.dark-mode .bottom-nav a.active {
-      color:#d4af37 !important;
+      color:#e6bd32 !important;
     }
 
     body.dark-mode .movie,
     body.dark-mode .account-panel,
     body.dark-mode .auth-grid form,
     body.dark-mode .admin details,
-    body.dark-mode .player-inner {
-      background:#121e30 !important;
-      color:#f4f7fb !important;
-      border-color:#2b3a52 !important;
+    body.dark-mode .player-inner,
+    body.dark-mode #remoteAdmin,
+    body.dark-mode #adminSetup,
+    body.dark-mode .admin-item {
+      background:#183b28 !important;
+      color:#ffffff !important;
+      border-color:#e6bd32 !important;
     }
 
     body.dark-mode input,
-    body.dark-mode select {
-      background:#111d30 !important;
+    body.dark-mode select,
+    body.dark-mode textarea {
+      background:#102b1c !important;
       color:#ffffff !important;
-      border-color:#33415a !important;
+      border-color:#e6bd32 !important;
     }
 
-    body.dark-mode .premium {
-      background:#18263b !important;
+    body.dark-mode .premium,
+    body.dark-mode .download-note {
+      background:#183b28 !important;
       color:#ffffff !important;
-      border-color:#43516a !important;
+      border-color:#e6bd32 !important;
     }
+
+    body.dark-mode .eyebrow {
+      color:#e6bd32 !important;
+    }
+
+    body.dark-mode .movie-info b {
+      color:#ffffff !important;
+    }
+
+    body.dark-mode #themeToggle {
+      background:#e6bd32 !important;
+      color:#102b1c !important;
+      border:2px solid #ffffff !important;
+    }
+
+    /* THEME BUTTON */
 
     #themeToggle {
+      display:block;
       width:100%;
-      margin:12px 0 18px;
-      padding:14px;
+      margin:15px 0;
+      padding:15px;
       border-radius:12px;
+      font-size:15px;
       font-weight:800;
       cursor:pointer;
     }
   `;
 
-  document.head.appendChild(style);
+  let button = $("#themeToggle");
 
-  const button = document.createElement("button");
-  button.id = "themeToggle";
-  button.className = "primary";
-
-  const heading = account.querySelector(".section-head");
-
-  if (heading && !$("#themeToggle")) {
-    heading.after(button);
+  if (!button) {
+    button = document.createElement("button");
+    button.id = "themeToggle";
+    button.type = "button";
+    account.insertBefore(button, account.children[1] || null);
   }
 
   function applyTheme() {
@@ -192,13 +273,13 @@ function setupTheme() {
       : "🌙 Switch to Dark Mode";
   }
 
-  button.addEventListener("click", () => {
+  button.onclick = () => {
     const dark = document.body.classList.contains("dark-mode");
 
     localStorage.setItem(THEME_KEY, dark ? "light" : "dark");
 
     applyTheme();
-  });
+  };
 
   applyTheme();
 }
@@ -273,7 +354,7 @@ function makeOnlineCard(movie) {
   access.style.display = "block";
   access.style.marginTop = "6px";
   access.style.fontWeight = "bold";
-  access.style.color = isPremium ? "#d4af37" : "#39c878";
+  access.style.color = isPremium ? "#d6a900" : "#159447";
 
   info.append(title, category, access);
   card.append(poster, info);
