@@ -3,6 +3,7 @@ const API = "/api";
 const TOKEN_KEY = "sabeer_hausa_token";
 const FAV_KEY = "sabeer_hausa_favorites";
 const MOVIE_KEY = "sabeer_hausa_local_movies";
+const THEME_KEY = "sabeer_hausa_theme";
 
 const $ = selector => document.querySelector(selector);
 
@@ -13,6 +14,7 @@ let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
 let currentKind = "All";
 let showFavorites = false;
 
+/* API CONNECTION */
 async function api(path, options = {}) {
   const token = localStorage.getItem(TOKEN_KEY);
   const headers = {
@@ -40,6 +42,168 @@ function message(text) {
   if (el) el.textContent = text;
 }
 
+/* THEME: WHITE & BLUE / BLACK & GOLD */
+function setupTheme() {
+  const account = $("#account");
+  if (!account) return;
+
+  const style = document.createElement("style");
+
+  style.textContent = `
+    body:not(.dark-mode) {
+      background:#f4f7fc !important;
+      color:#172b4d !important;
+    }
+
+    body:not(.dark-mode) .top,
+    body:not(.dark-mode) .bottom-nav {
+      background:#ffffff !important;
+      border-color:#1769d2 !important;
+    }
+
+    body:not(.dark-mode) .brand small,
+    body:not(.dark-mode) .note,
+    body:not(.dark-mode) footer {
+      color:#64748b !important;
+    }
+
+    body:not(.dark-mode) .logo,
+    body:not(.dark-mode) .primary,
+    body:not(.dark-mode) .filters button.active {
+      background:#1769d2 !important;
+      color:#ffffff !important;
+    }
+
+    body:not(.dark-mode) .outline {
+      color:#1769d2 !important;
+      border-color:#1769d2 !important;
+    }
+
+    body:not(.dark-mode) .bottom-nav a {
+      color:#64748b !important;
+    }
+
+    body:not(.dark-mode) .bottom-nav a.active {
+      color:#1769d2 !important;
+    }
+
+    body:not(.dark-mode) .movie,
+    body:not(.dark-mode) .account-panel,
+    body:not(.dark-mode) .auth-grid form,
+    body:not(.dark-mode) .admin details,
+    body:not(.dark-mode) .player-inner {
+      background:#ffffff !important;
+      color:#172b4d !important;
+      border-color:#d6e1f0 !important;
+    }
+
+    body:not(.dark-mode) input,
+    body:not(.dark-mode) select {
+      background:#ffffff !important;
+      color:#172b4d !important;
+      border-color:#d6e1f0 !important;
+    }
+
+    body:not(.dark-mode) .premium {
+      background:#eaf1fb !important;
+      color:#172b4d !important;
+      border-color:#d6e1f0 !important;
+    }
+
+    body.dark-mode {
+      background:#0b1220 !important;
+      color:#f4f7fb !important;
+    }
+
+    body.dark-mode .top,
+    body.dark-mode .bottom-nav {
+      background:#090909 !important;
+      border-color:#d4af37 !important;
+    }
+
+    body.dark-mode .logo,
+    body.dark-mode .primary,
+    body.dark-mode .filters button.active {
+      background:#d4af37 !important;
+      color:#090909 !important;
+    }
+
+    body.dark-mode .outline {
+      color:#d4af37 !important;
+      border-color:#d4af37 !important;
+    }
+
+    body.dark-mode .bottom-nav a.active {
+      color:#d4af37 !important;
+    }
+
+    body.dark-mode .movie,
+    body.dark-mode .account-panel,
+    body.dark-mode .auth-grid form,
+    body.dark-mode .admin details,
+    body.dark-mode .player-inner {
+      background:#121e30 !important;
+      color:#f4f7fb !important;
+      border-color:#2b3a52 !important;
+    }
+
+    body.dark-mode input,
+    body.dark-mode select {
+      background:#111d30 !important;
+      color:#ffffff !important;
+      border-color:#33415a !important;
+    }
+
+    body.dark-mode .premium {
+      background:#18263b !important;
+      color:#ffffff !important;
+      border-color:#43516a !important;
+    }
+
+    #themeToggle {
+      width:100%;
+      margin:12px 0 18px;
+      padding:14px;
+      border-radius:12px;
+      font-weight:800;
+      cursor:pointer;
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  const button = document.createElement("button");
+  button.id = "themeToggle";
+  button.className = "primary";
+
+  const heading = account.querySelector(".section-head");
+
+  if (heading && !$("#themeToggle")) {
+    heading.after(button);
+  }
+
+  function applyTheme() {
+    const dark = localStorage.getItem(THEME_KEY) === "dark";
+
+    document.body.classList.toggle("dark-mode", dark);
+
+    button.textContent = dark
+      ? "☀️ Switch to Light Mode"
+      : "🌙 Switch to Dark Mode";
+  }
+
+  button.addEventListener("click", () => {
+    const dark = document.body.classList.contains("dark-mode");
+
+    localStorage.setItem(THEME_KEY, dark ? "light" : "dark");
+
+    applyTheme();
+  });
+
+  applyTheme();
+}
+
+/* LOCAL STORAGE */
 function saveLocalMovies() {
   localStorage.setItem(MOVIE_KEY, JSON.stringify(localMovies));
 }
@@ -48,6 +212,7 @@ function saveFavorites() {
   localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
 }
 
+/* MOVIE PLAYER */
 function play(movie) {
   const player = $("#player");
   const video = $("#video");
@@ -72,6 +237,7 @@ function play(movie) {
   }
 }
 
+/* ONLINE MOVIE CARD */
 function makeOnlineCard(movie) {
   const card = document.createElement("article");
   card.className = "movie";
@@ -123,7 +289,9 @@ function makeOnlineCard(movie) {
       });
     } catch (error) {
       if (isPremium) {
-        alert("PREMIUM MOVIE\n\nThis movie is for Premium members only. Please contact the administrator to activate your Premium access.");
+        alert(
+          "PREMIUM MOVIE\n\nThis movie is for Premium members only. Please contact the administrator to activate your Premium access."
+        );
       } else {
         alert(error.message);
       }
@@ -133,6 +301,7 @@ function makeOnlineCard(movie) {
   return card;
 }
 
+/* LOCAL MOVIE CARD */
 function makeLocalCard(movie) {
   const card = document.createElement("article");
   card.className = "movie";
@@ -168,6 +337,7 @@ function makeLocalCard(movie) {
   return card;
 }
 
+/* RENDER LOCAL MOVIES */
 function renderMovies() {
   const catalog = $("#catalog");
   if (!catalog) return;
@@ -177,9 +347,12 @@ function renderMovies() {
   const search = ($("#search")?.value || "").toLowerCase();
 
   const filtered = localMovies.filter(movie => {
-    const matchesSearch = movie.title.toLowerCase().includes(search);
+    const matchesSearch =
+      (movie.title || "").toLowerCase().includes(search);
+
     const matchesKind =
       currentKind === "All" || movie.kind === currentKind;
+
     const matchesFavorite =
       !showFavorites || favorites.includes(movie.id);
 
@@ -193,6 +366,7 @@ function renderMovies() {
   }
 }
 
+/* RENDER ONLINE MOVIES */
 function renderOnlineMovies() {
   const catalog = $("#onlineCatalog");
   if (!catalog) return;
@@ -221,6 +395,7 @@ function renderOnlineMovies() {
   }
 }
 
+/* LOAD ONLINE MOVIES */
 async function loadOnlineMovies() {
   const catalog = $("#onlineCatalog");
 
@@ -248,7 +423,8 @@ async function createAdmin(event) {
   const submitButton = $("#adminSetupForm button[type='submit']");
 
   if (password.length < 12) {
-    status.textContent = "Admin password must contain at least 12 characters.";
+    status.textContent =
+      "Admin password must contain at least 12 characters.";
     return;
   }
 
@@ -259,11 +435,7 @@ async function createAdmin(event) {
   try {
     await api("/admin/bootstrap", {
       method: "POST",
-      body: JSON.stringify({
-        email,
-        password,
-        secret
-      })
+      body: JSON.stringify({ email, password, secret })
     });
 
     status.textContent = "Admin created. Logging in...";
@@ -289,6 +461,7 @@ async function createAdmin(event) {
   }
 }
 
+/* ACCOUNT */
 function showAccount(user) {
   currentUser = user;
 
@@ -297,7 +470,8 @@ function showAccount(user) {
 
   $("#accountSummary").textContent =
     "Logged in as: " + user.email +
-    " | Account: " + (user.role === "admin" ? "Administrator" : "User");
+    " | Account: " +
+    (user.role === "admin" ? "Administrator" : "User");
 
   $("#remoteAdmin").hidden = user.role !== "admin";
 
@@ -334,6 +508,7 @@ async function checkSession() {
   }
 }
 
+/* REGISTER */
 async function registerUser(event) {
   event.preventDefault();
 
@@ -354,6 +529,7 @@ async function registerUser(event) {
   }
 }
 
+/* LOGIN */
 async function loginUser(event) {
   event.preventDefault();
 
@@ -374,12 +550,14 @@ async function loginUser(event) {
   }
 }
 
+/* LOGOUT */
 async function logoutUser() {
   localStorage.removeItem(TOKEN_KEY);
   showLoggedOut();
   message("You have logged out.");
 }
 
+/* ADMIN DASHBOARD */
 async function loadAdminDashboard() {
   if (!currentUser || currentUser.role !== "admin") return;
 
@@ -399,10 +577,13 @@ async function loadAdminDashboard() {
   loadAdminMovies();
 }
 
+/* ADMIN USERS */
 async function loadAdminUsers() {
   if (!currentUser || currentUser.role !== "admin") return;
 
   const box = $("#remoteUsers");
+  if (!box) return;
+
   box.textContent = "Loading users...";
 
   try {
@@ -467,15 +648,19 @@ async function loadAdminUsers() {
     });
 
     if (!users.length) box.textContent = "No users found.";
+
   } catch (error) {
     box.textContent = error.message;
   }
 }
 
+/* ADMIN MOVIES */
 async function loadAdminMovies() {
   if (!currentUser || currentUser.role !== "admin") return;
 
   const box = $("#remoteMovieList");
+  if (!box) return;
+
   box.textContent = "Loading movies...";
 
   try {
@@ -516,11 +701,13 @@ async function loadAdminMovies() {
     });
 
     if (!movies.length) box.textContent = "No movies added yet.";
+
   } catch (error) {
     box.textContent = error.message;
   }
 }
 
+/* ADD ONLINE MOVIE */
 async function addOnlineMovie(event) {
   event.preventDefault();
 
@@ -550,11 +737,13 @@ async function addOnlineMovie(event) {
     loadOnlineMovies();
     loadAdminMovies();
     loadAdminDashboard();
+
   } catch (error) {
     alert(error.message);
   }
 }
 
+/* ADD LOCAL MOVIE */
 function addLocalMovie(event) {
   event.preventDefault();
 
@@ -574,6 +763,7 @@ function addLocalMovie(event) {
   $("#addForm").reset();
 }
 
+/* FILTERS AND SEARCH */
 function setupFilters() {
   document.querySelectorAll("[data-kind]").forEach(button => {
     button.addEventListener("click", () => {
@@ -600,16 +790,22 @@ function setupFilters() {
   });
 }
 
+/* PLAYER CLOSE */
 function setupPlayer() {
   $("#closePlayer")?.addEventListener("click", () => {
     const video = $("#video");
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
+
+    if (video) {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    }
+
     $("#player").hidden = true;
   });
 }
 
+/* LOCAL ADMIN */
 function setupLocalAdmin() {
   $("#addForm")?.addEventListener("submit", addLocalMovie);
 
@@ -638,6 +834,7 @@ function setupLocalAdmin() {
   });
 }
 
+/* BACKUP */
 function setupBackup() {
   $("#exportBtn")?.addEventListener("click", () => {
     const blob = new Blob(
@@ -647,9 +844,11 @@ function setupBackup() {
 
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
+
     a.href = url;
     a.download = "sabeer-hausa-backup.json";
     a.click();
+
     URL.revokeObjectURL(url);
   });
 
@@ -668,13 +867,16 @@ function setupBackup() {
       saveLocalMovies();
       renderMovies();
       setupLocalAdmin();
+
       alert("Backup restored.");
+
     } catch (error) {
       alert(error.message);
     }
   });
 }
 
+/* INSTALL APP */
 function setupInstall() {
   let installPrompt = null;
 
@@ -689,13 +891,19 @@ function setupInstall() {
 
     installPrompt.prompt();
     await installPrompt.userChoice;
+
     installPrompt = null;
     $("#installBtn").hidden = true;
   });
 }
 
+/* START APP */
 function startApp() {
-  $("#year").textContent = new Date().getFullYear();
+  if ($("#year")) {
+    $("#year").textContent = new Date().getFullYear();
+  }
+
+  setupTheme();
 
   $("#adminSetupForm")?.addEventListener("submit", createAdmin);
   $("#registerForm")?.addEventListener("submit", registerUser);
@@ -723,10 +931,14 @@ function startApp() {
 
   api("/health")
     .then(() => {
-      if ($("#apiStatus")) $("#apiStatus").textContent = "Server connected";
+      if ($("#apiStatus")) {
+        $("#apiStatus").textContent = "Server connected";
+      }
     })
     .catch(() => {
-      if ($("#apiStatus")) $("#apiStatus").textContent = "Server unavailable";
+      if ($("#apiStatus")) {
+        $("#apiStatus").textContent = "Server unavailable";
+      }
     });
 }
 
