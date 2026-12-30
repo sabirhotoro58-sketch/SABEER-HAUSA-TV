@@ -120,6 +120,8 @@ const tokenFrom = req =>
     .replace(/^Bearer\s+/i, "");
 
 async function getUser(req, env) {
+  if (!env.JWT_SECRET) throw Error("JWT_SECRET missing");
+
   const p = await verify(tokenFrom(req), env.JWT_SECRET);
 
   const u = await env.DB.prepare(
@@ -178,7 +180,11 @@ async function route(req, env) {
       }, 400);
     }
 
-    if (!env.BOOTSTRAP_SECRET) {
+    const configuredSecret = String(
+      env.BOOTSTRAP_SECRET || ""
+    ).trim();
+
+    if (!configuredSecret) {
       return json({
         error: "Bootstrap secret is not configured in Cloudflare Production."
       }, 503);
@@ -186,9 +192,9 @@ async function route(req, env) {
 
     const suppliedSecret = String(
       body.secret || body.bootstrapSecret || ""
-    );
+    ).trim();
 
-    if (suppliedSecret !== env.BOOTSTRAP_SECRET) {
+    if (!suppliedSecret || suppliedSecret !== configuredSecret) {
       return json({
         error: "Bootstrap Secret does not match Cloudflare Production."
       }, 403);
@@ -237,14 +243,22 @@ async function route(req, env) {
 
   /* REGISTER */
   if (path === "/api/auth/register" && method === "POST") {
-    const b = await req.json();
+    let b;
+
+    try {
+      b = await req.json();
+    } catch {
+      return json({ error: "Invalid request data." }, 400);
+    }
 
     const email = String(b.email || "").trim().toLowerCase();
     const password = String(b.password || "");
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-        password.length < 6 ||
-        password.length > 8) {
+    if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      password.length < 6 ||
+      password.length > 8
+    ) {
       return json({
         error: "Enter a valid email address and a password of 6 to 8 characters."
       }, 400);
@@ -289,7 +303,13 @@ async function route(req, env) {
 
   /* LOGIN */
   if (path === "/api/auth/login" && method === "POST") {
-    const b = await req.json();
+    let b;
+
+    try {
+      b = await req.json();
+    } catch {
+      return json({ error: "Invalid request data." }, 400);
+    }
 
     const email = String(b.email || "").trim().toLowerCase();
     const password = String(b.password || "");
