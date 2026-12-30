@@ -237,6 +237,58 @@ async function loadOnlineMovies() {
   }
 }
 
+/* CREATE FIRST ADMIN ACCOUNT */
+async function createAdmin(event) {
+  event.preventDefault();
+
+  const email = $("#adminEmail").value.trim();
+  const password = $("#adminPassword").value;
+  const secret = $("#bootstrapSecret").value;
+  const status = $("#adminSetupMessage");
+  const submitButton = $("#adminSetupForm button[type='submit']");
+
+  if (password.length < 12) {
+    status.textContent = "Admin password must contain at least 12 characters.";
+    return;
+  }
+
+  status.textContent = "Creating administrator account...";
+
+  if (submitButton) submitButton.disabled = true;
+
+  try {
+    await api("/admin/bootstrap", {
+      method: "POST",
+      body: JSON.stringify({
+        email,
+        password,
+        secret
+      })
+    });
+
+    status.textContent = "Admin created. Logging in...";
+
+    const result = await api("/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ email, password })
+    });
+
+    localStorage.setItem(TOKEN_KEY, result.token);
+
+    $("#adminSetup").hidden = true;
+    $("#adminSetupForm").reset();
+
+    showAccount(result.user);
+
+    message("Administrator account created successfully.");
+
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    if (submitButton) submitButton.disabled = false;
+  }
+}
+
 function showAccount(user) {
   currentUser = user;
 
@@ -250,6 +302,7 @@ function showAccount(user) {
   $("#remoteAdmin").hidden = user.role !== "admin";
 
   if (user.role === "admin") {
+    $("#adminSetup").hidden = true;
     loadAdminDashboard();
   }
 }
@@ -378,6 +431,7 @@ async function loadAdminUsers() {
               method: "POST",
               body: JSON.stringify({ months: 1 })
             });
+
             alert("Premium access granted.");
             loadAdminUsers();
             loadAdminDashboard();
@@ -397,6 +451,7 @@ async function loadAdminUsers() {
             await api("/admin/users/" + user.id + "/premium", {
               method: "DELETE"
             });
+
             alert("Premium access revoked.");
             loadAdminUsers();
             loadAdminDashboard();
@@ -642,6 +697,7 @@ function setupInstall() {
 function startApp() {
   $("#year").textContent = new Date().getFullYear();
 
+  $("#adminSetupForm")?.addEventListener("submit", createAdmin);
   $("#registerForm")?.addEventListener("submit", registerUser);
   $("#loginForm")?.addEventListener("submit", loginUser);
   $("#logoutBtn")?.addEventListener("click", logoutUser);
