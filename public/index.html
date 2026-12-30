@@ -1,1 +1,268 @@
-<!doctype html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <meta name="theme-color" content="#090909"> <meta name="description" content="SABEER HAUSA TV — Hausa movies, series and entertainment."> <link rel="manifest" href="manifest.webmanifest"> <link rel="stylesheet" href="style.css"> <title>SABEER HAUSA TV</title> <style> :root{--gold:#d4af37;--black:#090909} body{background:var(--black);color:#fff;padding-bottom:75px} .top{background:#090909;border-bottom:1px solid #b8962e} .logo{background:var(--gold);color:#090909} .primary{background:var(--gold);color:#090909} .outline{border-color:var(--gold);color:var(--gold)} .bottom-nav{position:fixed;bottom:0;left:0;right:0;height:65px;background:#090909;border-top:1px solid var(--gold);display:flex;justify-content:space-around;align-items:center;z-index:20} .bottom-nav a{color:#aaa;text-decoration:none;text-align:center;font-size:12px;flex:1;padding:10px 2px} .bottom-nav a span{display:block;font-size:20px;margin-bottom:3px} .bottom-nav a.active,.bottom-nav a:hover{color:var(--gold)} .password-box{display:flex;gap:6px;align-items:center} .password-box input{flex:1;min-width:0} .password-box button{background:#171717;color:var(--gold);border:1px solid var(--gold);padding:10px 13px;border-radius:8px;font-size:20px;min-width:48px;cursor:pointer} .download-note{padding:20px;background:#151515;border:1px solid #b8962e;border-radius:12px} #account{display:none} #account.account-open{display:block} main.account-mode>section:not(#account){display:none!important} </style> </head> <body> <header class="top"> <div class="brand"> <span class="logo">S</span> <div> <b>SABEER HAUSA TV</b> <small>Movies • Series • Hausa</small> </div> </div> <button id="installBtn" class="outline" hidden>Install App</button> </header> <main> <section class="hero" id="home"> <div class="hero-copy"> <span class="eyebrow">WELCOME</span> <h1>WELCOME TO SABEER HAUSA TV.</h1> <p>Hausa movies, Indian movies and entertainment in one place.</p> <a href="#library" class="primary">Watch Movies</a> </div> </section> <section class="toolbar" id="library"> <input id="search" type="search" placeholder="Search movies or series..."> <div class="filters"> <button class="active" data-kind="All">All</button> <button data-kind="Hausa">Hausa</button> <button data-kind="Indian Hausa">Indian Hausa</button> <button data-kind="Series">Series</button> <button id="favToggle">♥ Saved Movies</button> </div> </section> <section> <div class="section-head"> <h2>Movies</h2> <span id="count"></span> </div> <div id="catalog" class="catalog"></div> </section> <section class="online-movies"> <div class="section-head"> <h2>Online Movies</h2> <button id="refreshOnline" class="outline">Refresh List</button> </div> <p class="note">This list will be available when the backend is deployed and movies have been added to the database.</p> <div id="onlineCatalog" class="catalog"> <p class="note">Waiting for server connection...</p> </div> </section> <section class="premium"> <div> <span class="eyebrow">SPECIAL OFFER</span> <h2>Premium</h2> <p>Premium subscription costs ₦500 per month. Payments are not yet enabled.</p> </div> <strong>₦500<small>/ month</small></strong> </section> <section class="account-panel" id="account"> <div class="section-head"> <h2>My Account</h2> <span id="apiStatus" class="note">Server not connected yet</span> </div> <p class="note">Once the backend is deployed online, you can register or log in here.</p> <div id="authForms" class="auth-grid"> <form id="registerForm"> <h3>Create a New Account</h3> <input id="regEmail" type="email" placeholder="Email Address" required> <div class="password-box"> <input id="regPassword" type="password" minlength="6" maxlength="8" placeholder="Password (6 to 8 characters)" required> <button type="button" aria-label="Show password" onclick="togglePassword('regPassword',this)">👁️</button> </div> <button class="primary" type="submit">Register</button> </form> <form id="loginForm"> <h3>Log In</h3> <input id="loginEmail" type="email" placeholder="Email Address" required> <div class="password-box"> <input id="loginPassword" type="password" placeholder="Password" required> <button type="button" aria-label="Show password" onclick="togglePassword('loginPassword',this)">👁️</button> </div> <button class="primary" type="submit">Log In</button> </form> </div> <div id="signedIn" hidden> <p id="accountSummary"></p> <button id="logoutBtn" class="outline">Log Out</button> </div> <p id="authMessage" class="note" aria-live="polite"></p> <div id="remoteAdmin" hidden> <h3>Online Admin Dashboard</h3> <div id="adminSummary" class="note">Admin information will appear here.</div> <button id="loadUsers" class="outline">View Users</button> <div id="remoteUsers"></div> <h3>Online Movies</h3> <button id="loadRemoteMovies" class="outline">View / Refresh Movies</button> <div id="remoteMovieList"></div> <h3>Add Movie to Online Database</h3> <form id="remoteMovieForm" class="remote-movie-form"> <input id="remoteTitle" placeholder="Movie Title" required> <select id="remoteCategory"> <option>Hausa</option> <option>Indian Hausa</option> <option>Series</option> </select> <input id="remotePoster" placeholder="Movie Poster URL"> <input id="remoteVideo" placeholder="Video URL" required> <input id="remoteDescription" placeholder="Movie Description"> <label class="checkline"> <input id="remotePremium" type="checkbox"> This is a Premium Movie </label> <button class="primary">Save Movie Online</button> </form> </div> </section> <section class="admin" hidden> <details> <summary>Manage Movies (This Device Only)</summary> <p class="note">This is not the full online admin dashboard. Movies added here are stored only on this device and are not visible to other users.</p> <form id="addForm"> <input id="movieTitle" placeholder="Movie Title" required> <select id="movieKind"> <option>Hausa</option> <option>Indian Hausa</option> <option>Series</option> </select> <input id="movieImage" placeholder="Movie Poster URL"> <input id="movieVideo" placeholder="Video URL"> <input id="movieDesc" placeholder="Movie Description (Optional)"> <button class="primary" type="submit">Add Movie</button> </form> <h3>Added Movies</h3> <div id="adminList"></div> <div class="backup"> <button id="exportBtn" class="outline">Download Backup</button> <label class="outline filelabel"> Restore Backup <input id="importFile" type="file" accept="application/json" hidden> </label> </div> </details> </section> <section id="downloads"> <div class="section-head"> <h2>Downloads</h2> </div> <div class="download-note"> <p>Movie downloads are not yet fully available.</p> </div> </section> </main> <nav class="bottom-nav"> <a href="#home" class="active" data-page="home"><span>⌂</span>Home</a> <a href="#library" data-page="library"><span>⌕</span>Search</a> <a href="#downloads" data-page="downloads"><span>↓</span>Download</a> <a href="#account" data-page="account"><span>♙</span>Me</a> </nav> <div id="player" class="player" hidden> <div class="player-inner"> <button id="closePlayer" class="close">✕</button> <h2 id="playingTitle"></h2> <video id="video" controls playsinline></video> <p id="playerMessage" class="note"></p> </div> </div> <footer>© <span id="year"></span> SABEER HAUSA TV</footer> <script> function togglePassword(id,button){ const field=document.getElementById(id); if(field.type==="password"){ field.type="text"; button.textContent="🙈"; button.setAttribute("aria-label","Hide password"); }else{ field.type="password"; button.textContent="👁️"; button.setAttribute("aria-label","Show password"); } } (function(){ const account=document.getElementById("account"); const main=document.querySelector("main"); const links=document.querySelectorAll(".bottom-nav a"); function showPage(page){ if(page==="account"){ main.classList.add("account-mode"); account.classList.add("account-open"); }else{ main.classList.remove("account-mode"); account.classList.remove("account-open"); const target=page==="library" ?document.getElementById("library") :document.getElementById(page); if(target) target.scrollIntoView({behavior:"smooth",block:"start"}); } links.forEach(link=>{ link.classList.toggle("active",link.dataset.page===page); }); if(page==="account"){ window.scrollTo({top:0,behavior:"smooth"}); } } links.forEach(link=>{ link.addEventListener("click",function(event){ event.preventDefault(); showPage(this.dataset.page); }); }); main.classList.remove("account-mode"); account.classList.remove("account-open"); })(); </script> <script src="app.js"></script> </body> </html> 
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="SABEER HAUSA TV">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<title>SABEER HAUSA TV</title>
+<style>
+:root{--gold:#d4af37;--black:#090909}
+body{background:var(--black);color:#fff;padding-bottom:75px}
+.top{background:#090909;border-bottom:1px solid var(--gold)}
+.logo,.primary{background:var(--gold);color:#090909}
+.outline{border-color:var(--gold);color:var(--gold)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:65px;background:#090909;border-top:1px solid var(--gold);display:flex;justify-content:space-around;align-items:center;z-index:20}
+.bottom-nav a{color:#aaa;text-decoration:none;text-align:center;font-size:12px;flex:1;padding:10px 2px}
+.bottom-nav a span{display:block;font-size:20px;margin-bottom:3px}
+.bottom-nav a.active{color:var(--gold)}
+.password-box{display:flex;gap:6px;align-items:center}
+.password-box input{flex:1;min-width:0}
+.password-box button{background:#171717;color:var(--gold);border:1px solid var(--gold);padding:10px;border-radius:8px}
+.download-note{padding:20px;background:#151515;border:1px solid var(--gold);border-radius:12px}
+#account{display:none}
+#account.account-open{display:block}
+main.account-mode>section:not(#account){display:none!important}
+#remoteAdmin[hidden]{display:none!important}
+#remoteAdmin{padding:15px;border:1px solid var(--gold);border-radius:12px;margin-top:20px}
+#remoteAdmin h3{color:var(--gold);margin-top:22px}
+#remoteUsers,#remoteMovieList{margin:12px 0}
+.admin-item{padding:12px;border:1px solid #555;border-radius:9px;margin:8px 0;overflow-wrap:anywhere}
+.checkline{display:flex;gap:8px;align-items:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="brand">
+<span class="logo">S</span>
+<div><b>SABEER HAUSA TV</b><small>Movies • Series • Hausa</small></div>
+</div>
+<button id="installBtn" class="outline" hidden>Install App</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="hero-copy">
+<span class="eyebrow">WELCOME</span>
+<h1>WELCOME TO SABEER HAUSA TV.</h1>
+<p>Hausa movies, Indian movies and entertainment in one place.</p>
+<a href="#library" class="primary">Watch Movies</a>
+</div>
+</section>
+
+<section class="toolbar" id="library">
+<input id="search" type="search" placeholder="Search movies or series...">
+<div class="filters">
+<button class="active" data-kind="All">All</button>
+<button data-kind="Hausa">Hausa</button>
+<button data-kind="Indian Hausa">Indian Hausa</button>
+<button data-kind="Series">Series</button>
+<button id="favToggle">♥ Saved Movies</button>
+</div>
+</section>
+
+<section>
+<div class="section-head"><h2>Movies</h2><span id="count"></span></div>
+<div id="catalog" class="catalog"></div>
+</section>
+
+<section class="online-movies">
+<div class="section-head">
+<h2>Online Movies</h2>
+<button id="refreshOnline" class="outline">Refresh List</button>
+</div>
+<p class="note">Online movies</p>
+<div id="onlineCatalog" class="catalog">
+<p class="note">Waiting for server connection...</p>
+</div>
+</section>
+
+<section class="premium">
+<div>
+<span class="eyebrow">SPECIAL OFFER</span>
+<h2>Premium</h2>
+<p>Premium subscription costs ₦500 per month. Payments are not yet enabled.</p>
+</div>
+<strong>₦500<small>/ month</small></strong>
+</section>
+
+<section class="account-panel" id="account">
+<div class="section-head">
+<h2>My Account</h2>
+<span id="apiStatus" class="note">Server status</span>
+</div>
+
+<div id="authForms" class="auth-grid">
+<form id="registerForm">
+<h3>Create a New Account</h3>
+<input id="regEmail" type="email" placeholder="Email Address" required>
+<div class="password-box">
+<input id="regPassword" type="password" minlength="6" maxlength="8" placeholder="Password (6 to 8 characters)" required>
+<button type="button" onclick="togglePassword('regPassword',this)">👁️</button>
+</div>
+<button class="primary" type="submit">Register</button>
+</form>
+
+<form id="loginForm">
+<h3>Log In</h3>
+<input id="loginEmail" type="email" placeholder="Email Address" required>
+<div class="password-box">
+<input id="loginPassword" type="password" placeholder="Password" required>
+<button type="button" onclick="togglePassword('loginPassword',this)">👁️</button>
+</div>
+<button class="primary" type="submit">Log In</button>
+</form>
+</div>
+
+<div id="signedIn" hidden>
+<p id="accountSummary"></p>
+<button id="logoutBtn" class="outline">Log Out</button>
+</div>
+
+<p id="authMessage" class="note" aria-live="polite"></p>
+
+<div id="remoteAdmin" hidden>
+<h2>ADMIN DASHBOARD</h2>
+<p class="note">Administrator control panel</p>
+
+<h3>Dashboard Summary</h3>
+<div id="adminSummary" class="note">Loading...</div>
+
+<h3>Manage Users</h3>
+<button id="loadUsers" class="outline">View Users</button>
+<div id="remoteUsers"></div>
+
+<h3>Manage Online Movies</h3>
+<button id="loadRemoteMovies" class="outline">View / Refresh Movies</button>
+<div id="remoteMovieList"></div>
+
+<h3>Add Movie</h3>
+<form id="remoteMovieForm" class="remote-movie-form">
+<input id="remoteTitle" placeholder="Movie Title" required>
+
+<select id="remoteCategory">
+<option>Hausa</option>
+<option>Indian Hausa</option>
+<option>Series</option>
+</select>
+
+<input id="remotePoster" placeholder="Movie Poster URL">
+<input id="remoteVideo" placeholder="Video URL" required>
+<input id="remoteDescription" placeholder="Movie Description">
+
+<label class="checkline">
+<input id="remotePremium" type="checkbox">
+This is a Premium Movie
+</label>
+
+<button class="primary" type="submit">Save Movie Online</button>
+</form>
+</div>
+</section>
+
+<section class="admin" hidden>
+<details>
+<summary>Manage Movies (This Device Only)</summary>
+<form id="addForm">
+<input id="movieTitle" placeholder="Movie Title" required>
+<select id="movieKind">
+<option>Hausa</option>
+<option>Indian Hausa</option>
+<option>Series</option>
+</select>
+<input id="movieImage" placeholder="Movie Poster URL">
+<input id="movieVideo" placeholder="Video URL">
+<input id="movieDesc" placeholder="Movie Description">
+<button class="primary" type="submit">Add Movie</button>
+</form>
+<h3>Added Movies</h3>
+<div id="adminList"></div>
+<div class="backup">
+<button id="exportBtn" class="outline">Download Backup</button>
+<label class="outline filelabel">Restore Backup
+<input id="importFile" type="file" accept="application/json" hidden>
+</label>
+</div>
+</details>
+</section>
+
+<section id="downloads">
+<div class="section-head"><h2>Downloads</h2></div>
+<div class="download-note"><p>Movie downloads are not yet fully available.</p></div>
+</section>
+</main>
+
+<nav class="bottom-nav">
+<a href="#home" class="active" data-page="home"><span>⌂</span>Home</a>
+<a href="#library" data-page="library"><span>⌕</span>Search</a>
+<a href="#downloads" data-page="downloads"><span>↓</span>Download</a>
+<a href="#account" data-page="account"><span>♙</span>Me</a>
+</nav>
+
+<div id="player" class="player" hidden>
+<div class="player-inner">
+<button id="closePlayer" class="close">✕</button>
+<h2 id="playingTitle"></h2>
+<video id="video" controls playsinline></video>
+<p id="playerMessage" class="note"></p>
+</div>
+</div>
+
+<footer>© <span id="year"></span> SABEER HAUSA TV</footer>
+
+<script>
+function togglePassword(id,button){
+ const field=document.getElementById(id);
+ if(field.type==="password"){
+  field.type="text";
+  button.textContent="🙈";
+ }else{
+  field.type="password";
+  button.textContent="👁️";
+ }
+}
+
+(function(){
+ const account=document.getElementById("account");
+ const main=document.querySelector("main");
+ const links=document.querySelectorAll(".bottom-nav a");
+
+ function showPage(page){
+  if(page==="account"){
+   main.classList.add("account-mode");
+   account.classList.add("account-open");
+  }else{
+   main.classList.remove("account-mode");
+   account.classList.remove("account-open");
+   const target=page==="library"
+    ?document.getElementById("library")
+    :document.getElementById(page);
+   if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  links.forEach(link=>{
+   link.classList.toggle("active",link.dataset.page===page);
+  });
+
+  if(page==="account")window.scrollTo({top:0,behavior:"smooth"});
+ }
+
+ links.forEach(link=>{
+  link.addEventListener("click",function(event){
+   event.preventDefault();
+   showPage(this.dataset.page);
+  });
+ });
+
+ main.classList.remove("account-mode");
+ account.classList.remove("account-open");
+})();
+</script>
+
+<script src="app.js"></script>
+</body>
+</html>
