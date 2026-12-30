@@ -1,3 +1,4 @@
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET,POST,DELETE,OPTIONS",
@@ -121,8 +122,9 @@ async function route(req, env) {
     const email = String(b.email || "").trim().toLowerCase();
     const password = String(b.password || "");
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 10)
-      return json({ error: "Shigar da email mai inganci da kalmar sirri mai aƙalla haruffa 10." }, 400);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        password.length < 6 || password.length > 8)
+      return json({ error: "Shigar da email mai inganci da kalmar sirri mai haruffa 6 zuwa 8." }, 400);
 
     try {
       const hash = await passwordHash(password);
