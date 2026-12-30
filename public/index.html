@@ -12,72 +12,190 @@
 
 <style>
 :root{--gold:#d4af37;--black:#090909}
-body{background:var(--black);color:#fff;padding-bottom:75px}
-.top{background:#090909;border-bottom:1px solid var(--gold)}
-.logo,.primary{background:var(--gold);color:#090909}
-.outline{border-color:var(--gold);color:var(--gold)}
+
+body{
+ background:var(--black);
+ color:#fff;
+ padding-bottom:75px;
+}
+
+.top{
+ background:#090909;
+ border-bottom:1px solid var(--gold);
+}
+
+.logo,.primary{
+ background:var(--gold);
+ color:#090909;
+}
+
+.outline{
+ border-color:var(--gold);
+ color:var(--gold);
+}
 
 .bottom-nav{
-position:fixed;bottom:0;left:0;right:0;height:65px;
-background:#090909;border-top:1px solid var(--gold);
-display:flex;justify-content:space-around;align-items:center;z-index:20
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ height:65px;
+ background:#090909;
+ border-top:1px solid var(--gold);
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ z-index:20;
 }
+
 .bottom-nav a{
-color:#aaa;text-decoration:none;text-align:center;
-font-size:12px;flex:1;padding:10px 2px
+ color:#aaa;
+ text-decoration:none;
+ text-align:center;
+ font-size:12px;
+ flex:1;
+ padding:10px 2px;
 }
-.bottom-nav a span{display:block;font-size:20px;margin-bottom:3px}
-.bottom-nav a.active{color:var(--gold)}
 
-.password-box{display:flex;gap:6px;align-items:center}
-.password-box input{flex:1;min-width:0}
+.bottom-nav a span{
+ display:block;
+ font-size:20px;
+ margin-bottom:3px;
+}
+
+.bottom-nav a.active{
+ color:var(--gold);
+}
+
+.password-box{
+ display:flex;
+ gap:6px;
+ align-items:center;
+}
+
+.password-box input{
+ flex:1;
+ min-width:0;
+}
+
 .password-box button{
-background:#171717;color:var(--gold);
-border:1px solid var(--gold);padding:10px;border-radius:8px
+ background:#171717;
+ color:var(--gold);
+ border:1px solid var(--gold);
+ padding:10px;
+ border-radius:8px;
 }
 
-.download-note{padding:20px;background:#151515;border:1px solid var(--gold);border-radius:12px}
-.download-card{padding:14px;background:#151515;border:1px solid #555;border-radius:10px;margin:10px 0}
-.download-card h3{margin:0 0 8px;color:var(--gold)}
-.download-card a{display:inline-block;margin-top:8px}
-#downloadsList{min-height:100px}
-
-#account,#downloads{display:none}
-#account.account-open,#downloads.downloads-open{display:block}
-
-main.account-mode>section:not(#account),
-main.downloads-mode>section:not(#downloads),
-main.search-mode>section:not(#library),
-main.home-mode>section:not(#home):not(.toolbar):not(#catalog):not(.online-movies):not(.premium){
-display:none!important
+.download-note{
+ padding:20px;
+ background:#151515;
+ border:1px solid var(--gold);
+ border-radius:12px;
 }
 
-main.search-mode>section:not(#library){display:none!important}
-main.search-mode>#library{display:block!important}
-
-main.home-mode>#home,
-main.home-mode>#library,
-main.home-mode>section:not(#account):not(#downloads):not(.admin){
-display:block
+.download-card{
+ padding:14px;
+ background:#151515;
+ border:1px solid #555;
+ border-radius:10px;
+ margin:10px 0;
 }
 
-main.account-mode>#account,
-main.downloads-mode>#downloads{display:block!important}
+.download-card h3{
+ margin:0 0 8px;
+ color:var(--gold);
+}
 
-#remoteAdmin[hidden],#adminSetup[hidden]{display:none!important}
-#remoteAdmin{padding:15px;border:1px solid var(--gold);border-radius:12px;margin-top:20px}
-#remoteAdmin h3,#adminSetup h3{color:var(--gold);margin-top:22px}
-#remoteUsers,#remoteMovieList{margin:12px 0}
-.admin-item{padding:12px;border:1px solid #555;border-radius:9px;margin:8px 0;overflow-wrap:anywhere}
-.checkline{display:flex;gap:8px;align-items:center}
-#adminSetup{border:1px solid var(--gold);padding:15px;border-radius:12px;margin-bottom:20px}
-#adminSetup input{margin:7px 0}
-#adminSetupMessage{overflow-wrap:anywhere}
-.customer-center{padding:16px;margin:15px 0;border:1px solid var(--gold);border-radius:12px}
-.customer-center h3{margin-top:0}
-.customer-center a{display:block;text-align:center;text-decoration:none;margin:10px 0;padding:12px;border-radius:8px}
+.download-card a{
+ display:inline-block;
+ margin-top:8px;
+}
 
-main section.page-hidden{display:none!important}
+#downloadsList{
+ min-height:100px;
+}
+
+/* PAGE VISIBILITY */
+main section.page-hidden{
+ display:none!important;
+}
+
+main section:not(.page-hidden){
+ display:block;
+}
+
+/* Keep hidden admin sections hidden */
+#remoteAdmin[hidden],
+#adminSetup[hidden]{
+ display:none!important;
+}
+
+#remoteAdmin{
+ padding:15px;
+ border:1px solid var(--gold);
+ border-radius:12px;
+ margin-top:20px;
+}
+
+#remoteAdmin h3,
+#adminSetup h3{
+ color:var(--gold);
+ margin-top:22px;
+}
+
+#remoteUsers,
+#remoteMovieList{
+ margin:12px 0;
+}
+
+.admin-item{
+ padding:12px;
+ border:1px solid #555;
+ border-radius:9px;
+ margin:8px 0;
+ overflow-wrap:anywhere;
+}
+
+.checkline{
+ display:flex;
+ gap:8px;
+ align-items:center;
+}
+
+#adminSetup{
+ border:1px solid var(--gold);
+ padding:15px;
+ border-radius:12px;
+ margin-bottom:20px;
+}
+
+#adminSetup input{
+ margin:7px 0;
+}
+
+#adminSetupMessage{
+ overflow-wrap:anywhere;
+}
+
+.customer-center{
+ padding:16px;
+ margin:15px 0;
+ border:1px solid var(--gold);
+ border-radius:12px;
+}
+
+.customer-center h3{
+ margin-top:0;
+}
+
+.customer-center a{
+ display:block;
+ text-align:center;
+ text-decoration:none;
+ margin:10px 0;
+ padding:12px;
+ border-radius:8px;
+}
 </style>
 </head>
 
@@ -86,7 +204,10 @@ main section.page-hidden{display:none!important}
 <header class="top">
 <div class="brand">
 <span class="logo">S</span>
-<div><b>SABEER HAUSA TV</b><small>Movies • Series • Hausa</small></div>
+<div>
+<b>SABEER HAUSA TV</b>
+<small>Movies • Series • Hausa</small>
+</div>
 </div>
 <button id="installBtn" class="outline" hidden>Install App</button>
 </header>
@@ -114,7 +235,10 @@ main section.page-hidden{display:none!important}
 </section>
 
 <section id="movieSection">
-<div class="section-head"><h2>Movies</h2><span id="count"></span></div>
+<div class="section-head">
+<h2>Movies</h2>
+<span id="count"></span>
+</div>
 <div id="catalog" class="catalog"></div>
 </section>
 
@@ -165,6 +289,7 @@ main section.page-hidden{display:none!important}
 </div>
 
 <div id="authForms" class="auth-grid">
+
 <form id="registerForm">
 <h3>Create a New Account</h3>
 <input id="regEmail" type="email" placeholder="Email Address" required>
@@ -184,6 +309,7 @@ main section.page-hidden{display:none!important}
 </div>
 <button class="primary" type="submit">Log In</button>
 </form>
+
 </div>
 
 <div id="signedIn" hidden>
@@ -196,14 +322,18 @@ main section.page-hidden{display:none!important}
 <div id="remoteAdmin" hidden>
 <h2>ADMIN DASHBOARD</h2>
 <p class="note">Administrator control panel</p>
+
 <h3>Dashboard Summary</h3>
 <div id="adminSummary" class="note">Loading...</div>
+
 <h3>Manage Users</h3>
 <button id="loadUsers" class="outline">View Users</button>
 <div id="remoteUsers"></div>
+
 <h3>Manage Online Movies</h3>
 <button id="loadRemoteMovies" class="outline">View / Refresh Movies</button>
 <div id="remoteMovieList"></div>
+
 <h3>Add Movie</h3>
 <form id="remoteMovieForm" class="remote-movie-form">
 <input id="remoteTitle" placeholder="Movie Title" required>
@@ -267,10 +397,18 @@ This is a Premium Movie
 </main>
 
 <nav class="bottom-nav">
-<a href="#home" class="active" data-page="home"><span>⌂</span>Home</a>
-<a href="#library" data-page="library"><span>⌕</span>Search</a>
-<a href="#downloads" data-page="downloads"><span>↓</span>Download</a>
-<a href="#account" data-page="account"><span>♙</span>Me</a>
+<a href="#home" class="active" data-page="home">
+<span>⌂</span>Home
+</a>
+<a href="#library" data-page="library">
+<span>⌕</span>Search
+</a>
+<a href="#downloads" data-page="downloads">
+<span>↓</span>Download
+</a>
+<a href="#account" data-page="account">
+<span>♙</span>Me
+</a>
 </nav>
 
 <div id="player" class="player" hidden>
@@ -287,6 +425,7 @@ This is a Premium Movie
 <script>
 function togglePassword(id,button){
  const field=document.getElementById(id);
+
  if(field.type==="password"){
   field.type="text";
   button.textContent="🙈";
@@ -298,54 +437,95 @@ function togglePassword(id,button){
 
 /* PAGE NAVIGATION */
 (function(){
+
  const main=document.getElementById("mainContent");
  const links=document.querySelectorAll(".bottom-nav a");
 
  const pages={
-  home:["home","library","movieSection","onlineSection","premiumSection"],
-  library:["library"],
-  downloads:["downloads"],
-  account:["account"]
+  home:[
+   "home",
+   "library",
+   "movieSection",
+   "onlineSection",
+   "premiumSection"
+  ],
+  library:[
+   "library"
+  ],
+  downloads:[
+   "downloads"
+  ],
+  account:[
+   "account"
+  ]
  };
 
  function showPage(page){
-  if(!pages[page])page="home";
 
-  main.classList.remove(
-   "home-mode","search-mode","downloads-mode","account-mode"
-  );
-  main.classList.add(page+"-mode");
+  if(!pages[page]){
+   page="home";
+  }
 
   main.querySelectorAll(":scope > section").forEach(section=>{
-   section.classList.toggle(
-    "page-hidden",
-    !pages[page].includes(section.id)
-   );
+
+   const shouldShow=pages[page].includes(section.id);
+
+   section.classList.toggle("page-hidden",!shouldShow);
+
   });
 
   links.forEach(link=>{
-   link.classList.toggle("active",link.dataset.page===page);
+   link.classList.toggle(
+    "active",
+    link.dataset.page===page
+   );
   });
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({
+   top:0,
+   behavior:"smooth"
+  });
+
+  history.replaceState(null,"","#"+page);
  }
 
  links.forEach(link=>{
+
   link.addEventListener("click",event=>{
+
    event.preventDefault();
+
    showPage(link.dataset.page);
+
   });
+
  });
 
- document.getElementById("watchMoviesLink")?.addEventListener("click",event=>{
+ document.getElementById("watchMoviesLink")
+ ?.addEventListener("click",event=>{
+
   event.preventDefault();
+
   showPage("library");
+
+ });
+
+ window.addEventListener("hashchange",()=>{
+
+  const page=location.hash.replace("#","");
+
+  if(pages[page]){
+   showPage(page);
+  }
+
  });
 
  showPage("home");
+
 })();
 </script>
 
 <script src="app.js"></script>
+
 </body>
 </html>
